@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantikus Animációk – Horváth Márió</title>
+    <style>
+        :root { --bg:#050008; --card:#120814; --accent:#ff4d88; --text:#f5eef5; --muted:#c9a0b8; }
+        * { box-sizing:border-box; margin:0; padding:0; }
+        body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+        header { background:linear-gradient(135deg,#2a0030,#4a0020); padding:1rem 1.2rem; position:sticky; top:0; z-index:100; }
+        header h1 { font-size:1.5rem; margin-bottom:.4rem; }
+        nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:.6rem; }
+        nav a { color:#ff80b0; text-decoration:none; font-weight:600; padding:.3rem .6rem; border-radius:6px; }
+        nav a:hover { background:var(--accent); color:#fff; }
+        main { max-width:900px; margin:1.2rem auto; padding:0 1rem; }
+        section { background:var(--card); border-radius:12px; padding:1.2rem; margin-bottom:1.5rem; border:1px solid #3a1030; }
+        section h2 { color:var(--accent); margin-bottom:.5rem; font-size:1.35rem; }
+        .canvas-wrap { background:#000; border-radius:8px; margin:.8rem auto; max-width:720px; aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; border:1px solid #4a2040; overflow:hidden; }
+        canvas { width:100%; height:100%; object-fit:contain; display:block; }
+        pre { background:#100014; color:#ffb3d9; padding:.7rem; border-radius:6px; overflow-x:auto; margin:.6rem 0; border-left:3px solid var(--accent); font-size:.85rem; }
+        p { margin:.4rem 0; color:var(--muted); font-size:.95rem; }
+        footer { text-align:center; padding:1.5rem 1rem; color:var(--muted); }
+        .heart { color:var(--accent); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Romantikus Animációk <span class="heart">♥</span></h1>
+        <nav>
+            <ul>
+                <li><a href="#heart3d">3D Szív</a></li>
+                <li><a href="#rose">Rózsa</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="heart3d">
+            <h2>3D Forgó Szív (Heart3D.java)</h2>
+            <div class="canvas-wrap"><canvas id="c3d" width="720" height="450"></canvas></div>
+            <p>Pontfelhős 3D szív. Szeretlek Angelika ♥</p>
+            <pre>javac -encoding UTF-8 Heart3D.java && java Heart3D</pre>
+        </section>
+        <section id="rose">
+            <h2>Romantikus Rózsa (RomanticRose.java)</h2>
+            <div class="canvas-wrap"><canvas id="cRose" width="720" height="450"></canvas></div>
+            <p>Rózsák + szirom-eső + szívek.</p>
+            <pre>javac -encoding UTF-8 RomanticRose.java && java RomanticRose</pre>
+        </section>
+    </main>
+    <footer><p>Horváth Márió | Szeretettel Angelikának <span class="heart">♥</span></p></footer>
+
+<script>
+(function() {
+    const c = document.getElementById("c3d");
+    const ctx = c.getContext("2d");
+    const W=c.width, H=c.height;
+    const points = [];
+    function F(x,y,z) {
+        const s = x*x + 2.25*y*y + z*z - 1;
+        return s*s*s - (x*x + 0.1125*y*y)*z*z*z;
+    }
+    const TH=140, PH=90;
+    for (let i=0; i<TH; i++) {
+        const th = 2*Math.PI*i/TH, ct=Math.cos(th), st=Math.sin(th);
+        for (let j=0; j<PH; j++) {
+            const ph = Math.PI*(j+0.5)/PH, sp=Math.sin(ph);
+            const dx=sp*ct, dy=sp*st, dz=Math.cos(ph);
+            let r=1.7, found=false;
+            for (; r>0.05; r-=0.016) if (F(r*dx,r*dy,r*dz)<0) { found=true; break; }
+            if (!found) continue;
+            let lo=r, hi=r+0.016;
+            for (let k=0; k<12; k++) {
+                const mid=(lo+hi)/2;
+                if (F(mid*dx,mid*dy,mid*dz)<0) lo=mid; else hi=mid;
+            }
+            const rr=(lo+hi)/2;
+            points.push({x:rr*dx, y:rr*dy, z:rr*dz-0.1});
+        }
+    }
+    let t=0, yaw=0.4, pitch=0.15;
+    function loop() {
+        t += 0.016;
+        yaw += 0.007;
+        pitch = 0.12 + 0.08*Math.sin(t*0.5);
+        const beat = Math.exp(-10*((t*1.1)%1))*0.22;
+        ctx.fillStyle = "#1a0018";
+        ctx.fillRect(0,0,W,H);
+        const g = ctx.createRadialGradient(W/2,H/2,40,W/2,H/2,240);
+        g.addColorStop(0,"rgba(255,70,120,0.38)");
+        g.addColorStop(1,"rgba(255,70,120,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0,0,W,H);
+        const cosY=Math.cos(yaw), sinY=Math.sin(yaw);
+        const cosP=Math.cos(pitch), sinP=Math.sin(pitch);
+        const S = 165*(1+0.07*beat);
+        for (const p of points) {
+            let x1=p.x*cosY-p.y*sinY, y1=p.x*sinY+p.y*cosY;
+            let y2=y1*cosP-p.z*sinP, z2=y1*sinP+p.z*cosP;
+            if (y2>0.3) continue;
+            const f=1/(1+0.10*y2);
+            const sx=W/2+x1*S*f, sy=H/2-z2*S*f+8;
+            if (sx<2||sx>=W-2||sy<2||sy>=H-2) continue;
+            const shade=0.30+0.70*Math.max(0,-y2);
+            ctx.fillStyle = `rgb(${Math.min(255,185+shade*70)},${Math.min(255,25+shade*75)},${Math.min(255,65+shade*55)})`;
+            ctx.fillRect(sx-1.3, sy-1.3, 2.6, 2.6);
+        }
+        ctx.font = "italic bold 24px serif";
+        ctx.fillStyle = "#ffb0c8";
+        ctx.fillText("Szeretlek Angelika ♥", W/2-130, 46);
+        requestAnimationFrame(loop);
+    }
+    loop();
+})();
+
+/* ===== Rózsa ===== */
+(function() {
+    const c = document.getElementById("cRose");
+    const ctx = c.getContext("2d");
+    const W=c.width, H=c.height;
+    const petals = Array.from({length:50}, ()=>({
+        x:Math.random()*W, y:Math.random()*H,
+        vy:0.5+Math.random()*1.1, vx:(Math.random()-0.5)*0.5,
+        ang:Math.random()*Math.PI*2, rot:(Math.random()-0.5)*0.04,
+        size:5+Math.random()*8
+    }));
+    const hearts = Array.from({length:10}, ()=>({
+        x:Math.random()*W, y:H+Math.random()*80, speed:0.35+Math.random()*0.5
+    }));
+    let t=0;
+    function drawRose(cx,cy,size,n,color) {
+        ctx.beginPath();
+        for (let i=0; i<=80; i++) {
+            const tt=i/80*Math.PI*2;
+            const r=Math.abs(Math.sin(n*tt))*size;
+            const x=cx+r*Math.cos(tt+Math.sin(t*0.8)*0.12);
+            const y=cy+r*Math.sin(tt+Math.sin(t*0.8)*0.12);
+            i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
+        }
+        ctx.closePath();
+        const g=ctx.createLinearGradient(cx,cy-size,cx,cy+size);
+        g.addColorStop(0,color); g.addColorStop(1,"#801030");
+        ctx.fillStyle=g; ctx.fill();
+        ctx.strokeStyle="#286428"; ctx.lineWidth=3;
+        ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx,cy+120); ctx.stroke();
+    }
+    function loop() {
+        t+=0.03;
+        const bg=ctx.createLinearGradient(0,0,0,H);
+        bg.addColorStop(0,"#28001e"); bg.addColorStop(1,"#78143c");
+        ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+        drawRose(180,300,65,5,"#c81e3c");
+        drawRose(360,320,80,6,"#e63250");
+        drawRose(540,280,60,4,"#b41432");
+        petals.forEach(p=>{
+            p.y+=p.vy; p.x+=p.vx+Math.sin(t+p.x*0.01)*0.15; p.ang+=p.rot;
+            if (p.y>H+15) { p.y=-15; p.x=Math.random()*W; }
+            ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.ang);
+            ctx.fillStyle="rgba(255,80,120,0.7)";
+            ctx.beginPath(); ctx.ellipse(0,0,p.size/2,p.size*0.7,0,0,Math.PI*2); ctx.fill();
+            ctx.restore();
+        });
+        hearts.forEach(h=>{
+            h.y-=h.speed; h.x+=Math.sin(t*2+h.x)*0.3;
+            if (h.y<-25) { h.y=H+15; h.x=Math.random()*W; }
+            ctx.font="16px serif"; ctx.fillStyle="#ff2860";
+            ctx.fillText("♥", h.x, h.y);
+        });
+        ctx.font="italic bold 28px serif";
+        ctx.fillStyle="#ffb0c8";
+        ctx.fillText("Szeretlek Angelika ♥", W/2-130, 55);
+        requestAnimationFrame(loop);
+    }
+    loop();
+})();
+</script>
+</body>
+</html>
