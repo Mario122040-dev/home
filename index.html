@@ -1,178 +1,1272 @@
 <!DOCTYPE html>
 <html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Romantikus Animációk – Horváth Márió</title>
-    <style>
-        :root { --bg:#050008; --card:#120814; --accent:#ff4d88; --text:#f5eef5; --muted:#c9a0b8; }
-        * { box-sizing:border-box; margin:0; padding:0; }
-        body { font-family:system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-        header { background:linear-gradient(135deg,#2a0030,#4a0020); padding:1rem 1.2rem; position:sticky; top:0; z-index:100; }
-        header h1 { font-size:1.5rem; margin-bottom:.4rem; }
-        nav ul { list-style:none; display:flex; flex-wrap:wrap; gap:.6rem; }
-        nav a { color:#ff80b0; text-decoration:none; font-weight:600; padding:.3rem .6rem; border-radius:6px; }
-        nav a:hover { background:var(--accent); color:#fff; }
-        main { max-width:900px; margin:1.2rem auto; padding:0 1rem; }
-        section { background:var(--card); border-radius:12px; padding:1.2rem; margin-bottom:1.5rem; border:1px solid #3a1030; }
-        section h2 { color:var(--accent); margin-bottom:.5rem; font-size:1.35rem; }
-        .canvas-wrap { background:#000; border-radius:8px; margin:.8rem auto; max-width:720px; aspect-ratio:16/10; display:flex; align-items:center; justify-content:center; border:1px solid #4a2040; overflow:hidden; }
-        canvas { width:100%; height:100%; object-fit:contain; display:block; }
-        pre { background:#100014; color:#ffb3d9; padding:.7rem; border-radius:6px; overflow-x:auto; margin:.6rem 0; border-left:3px solid var(--accent); font-size:.85rem; }
-        p { margin:.4rem 0; color:var(--muted); font-size:.95rem; }
-        footer { text-align:center; padding:1.5rem 1rem; color:var(--muted); }
-        .heart { color:var(--accent); }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love ♥ Szeretlek Angelika</title>
+<style>
+:root{--bg:#050008;--card:#140816;--accent:#ff4d88;--accent2:#ff80b0;--text:#f7eef5;--muted:#d3a9c0;--line:#3d1232}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(1000px 600px at 50% -100px,#3a0030,var(--bg));color:var(--text);line-height:1.55;overflow-x:hidden}
+header{position:sticky;top:0;z-index:50;background:rgba(26,0,24,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:.7rem 1rem}
+header .in{max-width:980px;margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1rem}
+header h1{font-family:Georgia,serif;font-style:italic;font-size:1.45rem;color:#ffd3e4}
+nav{display:flex;flex-wrap:wrap;gap:.35rem}
+nav a{color:var(--accent2);text-decoration:none;font-weight:600;font-size:.92rem;padding:.28rem .6rem;border-radius:999px;border:1px solid transparent}
+nav a:hover,nav a:focus{background:var(--accent);color:#fff}
+.hero{text-align:center;padding:2.6rem 1rem 1.4rem;max-width:900px;margin:auto}
+.hero .big{font-family:Georgia,serif;font-style:italic;font-weight:700;font-size:clamp(2rem,7vw,3.6rem);background:linear-gradient(90deg,#ffc0d6,#ff4d88,#ffb3d9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);margin-top:.6rem;font-size:clamp(1rem,3vw,1.15rem)}
+main{max-width:980px;margin:0 auto;padding:0 1rem 1rem}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem;margin:1.3rem 0;box-shadow:0 10px 34px rgba(0,0,0,.45)}
+section h2{color:#ff9ec2;font-size:clamp(1.2rem,4vw,1.55rem);margin-bottom:.35rem}
+section .desc{color:var(--muted);font-size:.97rem;margin-bottom:.8rem}
+.stage{background:#000;border:1px solid #4a2040;border-radius:12px;overflow:hidden;line-height:0}
+canvas{width:100%;height:auto;display:block;touch-action:pan-y}
+.draggable{cursor:grab}.draggable:active{cursor:grabbing}
+.controls{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:.5rem 1rem;background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--accent2);border:1px solid var(--accent)}
+button:hover{filter:brightness(1.12)}
+.hint{color:var(--muted);font-size:.9rem;margin-top:.5rem}
+pre{background:#100014;color:#ffb3d9;padding:.65rem .8rem;border-radius:8px;overflow-x:auto;margin-top:.7rem;border-left:3px solid var(--accent);font-size:.85rem;line-height:1.45}
+iframe.bouquet{width:100%;height:1020px;border:0;display:block;background:#fff5f8;border-radius:12px}
+footer{text-align:center;padding:1.6rem 1rem 2.4rem;color:var(--muted)}
+.heart{color:var(--accent)}
+@media (max-width:640px){section{padding:.8rem}iframe.bouquet{height:1280px}header h1{font-size:1.2rem}}
+</style>
 </head>
 <body>
-    <header>
-        <h1>Romantikus Animációk <span class="heart">♥</span></h1>
-        <nav>
-            <ul>
-                <li><a href="#heart3d">3D Szív</a></li>
-                <li><a href="#rose">Rózsa</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="heart3d">
-            <h2>3D Forgó Szív (Heart3D.java)</h2>
-            <div class="canvas-wrap"><canvas id="c3d" width="720" height="450"></canvas></div>
-            <p>Pontfelhős 3D szív. Szeretlek Angelika ♥</p>
-            <pre>javac -encoding UTF-8 Heart3D.java && java Heart3D</pre>
-        </section>
-        <section id="rose">
-            <h2>Romantikus Rózsa (RomanticRose.java)</h2>
-            <div class="canvas-wrap"><canvas id="cRose" width="720" height="450"></canvas></div>
-            <p>Rózsák + szirom-eső + szívek.</p>
-            <pre>javac -encoding UTF-8 RomanticRose.java && java RomanticRose</pre>
-        </section>
-    </main>
-    <footer><p>Horváth Márió | Szeretettel Angelikának <span class="heart">♥</span></p></footer>
+<header><div class="in">
+<h1>Love <span class="heart">♥</span></h1>
+<nav>
+<a href="#heart3d">3D szív</a><a href="#rozsa">Rózsa</a><a href="#csokor">Virágcsokor</a><a href="#ascii-sziv">ASCII szív</a><a href="#ascii-3d">ASCII 3D szív</a><a href="#ascii-anim">ASCII animáció</a>
+</nav></div></header>
+
+<div class="hero">
+<div class="big">Szeretlek Angelika ♥</div>
+<p>Örök szerelem — minden animáció egy oldalon, szeretettel Máriótól.</p>
+</div>
+
+<main>
+<section id="heart3d">
+<h2>3D forgó szív</h2>
+<p class="desc">Pontfelhős, dobogó 3D szív szirmokkal, mini szívekkel és csillogással. Egérrel vagy ujjal húzva forgathatod.</p>
+<div class="stage"><canvas id="cHeart3D" class="draggable" width="900" height="700" aria-label="3D forgó szív animáció"></canvas></div>
+<div class="controls"><button type="button" data-pause="heart3d">Szünet</button></div>
+<pre>javac -encoding UTF-8 Heart3D.java &amp;&amp; java Heart3D</pre>
+</section>
+
+<section id="rozsa">
+<h2>Romantikus rózsa</h2>
+<p class="desc">Matematikai rózsák, szirom-eső, lebegő szívek és csillogás.</p>
+<div class="stage"><canvas id="cRose" width="900" height="650" aria-label="Romantikus rózsa animáció"></canvas></div>
+<pre>javac -encoding UTF-8 RomanticRose.java &amp;&amp; java RomanticRose</pre>
+</section>
+
+<section id="csokor">
+<h2>Virágcsokor Angelikának</h2>
+<p class="desc">Egy rózsaszín csokor, ami sosem hervad el. Koppints egy virágra, szórj szirmokat!</p>
+<iframe class="bouquet" title="Virágcsokor Angelikának" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;hu&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot; /&gt;
+    &lt;meta name=&quot;color-scheme&quot; content=&quot;light dark&quot; /&gt;
+    &lt;link rel=&quot;icon&quot; href=&quot;data:,&quot; /&gt;
+    &lt;title&gt;Virágcsokor Angelikának&lt;/title&gt;
+    &lt;style&gt;
+      :root {
+        color-scheme: light dark;
+        --bg-1: #fff5f7;
+        --bg-2: #ffd9e4;
+        --bg-3: #ffb9cd;
+        --ink: #5c1a33;
+        --ink-soft: #8a4a63;
+        --card: rgba(255, 255, 255, 0.62);
+        --card-border: rgba(231, 84, 128, 0.28);
+        --accent: #e75480;
+        --accent-deep: #c93a68;
+        --chip: rgba(255, 255, 255, 0.75);
+        --shadow: rgba(201, 58, 104, 0.28);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg-1: #38142a;
+          --bg-2: #2a0f1f;
+          --bg-3: #1c0a16;
+          --ink: #ffe5ec;
+          --ink-soft: #f0b9cb;
+          --card: rgba(255, 229, 236, 0.07);
+          --card-border: rgba(255, 143, 171, 0.35);
+          --accent: #ff8fab;
+          --accent-deep: #fb6f92;
+          --chip: rgba(255, 229, 236, 0.1);
+          --shadow: rgba(0, 0, 0, 0.45);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: &quot;Quicksand&quot;, system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(1100px 700px at 85% -10%, var(--bg-3) 0%, transparent 55%),
+          radial-gradient(900px 650px at -10% 105%, var(--bg-3) 0%, transparent 55%),
+          linear-gradient(165deg, var(--bg-1), var(--bg-2) 60%, var(--bg-3));
+        background-attachment: fixed;
+        min-height: 100svh;
+        overflow-x: hidden;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+
+      /* soft bokeh dots behind everything */
+      .bokeh { position: fixed; inset: 0; pointer-events: none; overflow: hidden; }
+      .bokeh span {
+        position: absolute; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,.85), rgba(255,255,255,0) 70%);
+        opacity: .5;
+      }
+
+      main {
+        position: relative;
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: clamp(20px, 4vw, 48px) clamp(18px, 4vw, 40px) 56px;
+        display: grid;
+        grid-template-columns: 1fr;
+        grid-template-areas: &quot;intro&quot; &quot;bouquet&quot; &quot;details&quot;;
+        gap: 8px;
+        align-items: center;
+      }
+      @media (min-width: 920px) {
+        main {
+          grid-template-columns: 1fr 1.05fr;
+          grid-template-areas: &quot;intro bouquet&quot; &quot;details bouquet&quot;;
+          gap: 8px 24px;
+          min-height: 100svh;
+          align-content: center;
+        }
+      }
+      .intro { grid-area: intro; text-align: center; }
+      .details { grid-area: details; text-align: center; }
+      .bouquet-col { grid-area: bouquet; }
+      @media (min-width: 920px) {
+        .intro, .details { text-align: left; }
+        .intro { align-self: end; }
+        .details { align-self: start; }
+      }
+
+      h1 {
+        font-family: &quot;Great Vibes&quot;, cursive;
+        font-weight: 400;
+        font-size: clamp(56px, 13vw, 96px);
+        line-height: 1.05;
+        margin: 10px 0 4px;
+        color: var(--accent-deep);
+        text-shadow: 0 2px 24px var(--shadow);
+      }
+      .subtitle {
+        font-size: clamp(17px, 4.4vw, 21px);
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin: 0 0 18px;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--card-border);
+        border-radius: 22px;
+        padding: 20px 22px;
+        backdrop-filter: blur(8px);
+        box-shadow: 0 18px 40px -18px var(--shadow);
+        text-align: left;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      @media (min-width: 920px) { .card { margin: 0; } }
+      .card p {
+        margin: 0;
+        font-size: 17px;
+        line-height: 1.65;
+        font-weight: 500;
+      }
+      .signature {
+        font-family: &quot;Great Vibes&quot;, cursive;
+        font-size: 34px;
+        color: var(--accent-deep);
+        margin-top: 10px !important;
+        text-align: right;
+      }
+      .code-chip {
+        display: inline-block;
+        margin-top: 18px;
+        font-family: &quot;JetBrains Mono&quot;, monospace;
+        font-size: 13px;
+        background: var(--chip);
+        border: 1px solid var(--card-border);
+        border-radius: 999px;
+        padding: 7px 14px;
+        color: var(--ink-soft);
+      }
+      .code-chip b { color: var(--accent-deep); font-weight: 600; }
+
+      .actions {
+        display: flex; flex-wrap: wrap; gap: 12px;
+        justify-content: center;
+        margin-top: 24px;
+      }
+      @media (min-width: 920px) { .actions { justify-content: flex-start; } }
+      button {
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        min-height: 48px;
+        padding: 13px 26px;
+        border-radius: 999px;
+        cursor: pointer;
+        border: none;
+        transition: transform .15s ease, box-shadow .15s ease;
+      }
+      button:active { transform: scale(.96); }
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(135deg, #fb6f92, #e75480 55%, #c93a68);
+        box-shadow: 0 14px 28px -10px var(--shadow);
+      }
+      .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 32px -10px var(--shadow); }
+      .btn-ghost {
+        color: var(--accent-deep);
+        background: transparent;
+        border: 2px solid var(--card-border);
+      }
+      .btn-ghost:hover { border-color: var(--accent); }
+
+      .bouquet-col { position: relative; }
+      .sway {
+        transform-origin: 50% 92%;
+        animation: sway 7s ease-in-out infinite alternate;
+      }
+      @keyframes sway {
+        from { transform: rotate(-0.7deg); }
+        to   { transform: rotate(0.7deg); }
+      }
+      svg#bouquet {
+        display: block;
+        width: 100%;
+        max-width: 560px;
+        height: auto;
+        margin: 0 auto;
+        filter: drop-shadow(0 30px 34px var(--shadow));
+      }
+      .flower { cursor: pointer; transform-box: fill-box; transform-origin: center; }
+      .leaf, .breath, .sparkle { transform-box: fill-box; transform-origin: center; }
+
+      .play .flower {
+        animation: bloom .8s cubic-bezier(.34, 1.45, .64, 1) both;
+        animation-delay: var(--d, 0s);
+      }
+      .play .leaf, .play .breath {
+        animation: bloom .8s cubic-bezier(.34, 1.3, .64, 1) both;
+        animation-delay: var(--d, 0s);
+      }
+      .play .wrap {
+        animation: rise .9s cubic-bezier(.22, 1, .36, 1) both;
+      }
+      .play .tag {
+        animation: tagdrop 1s cubic-bezier(.34, 1.3, .64, 1) .7s both;
+        transform-box: fill-box; transform-origin: 12% 0%;
+      }
+      .sparkle { animation: twinkle 2.6s ease-in-out infinite; animation-delay: var(--d, 0s); }
+      @keyframes bloom {
+        from { transform: scale(0) rotate(-16deg); opacity: 0; }
+        to   { transform: scale(1) rotate(0deg); opacity: 1; }
+      }
+      @keyframes rise {
+        from { transform: translateY(46px); opacity: 0; }
+        to   { transform: translateY(0); opacity: 1; }
+      }
+      @keyframes tagdrop {
+        from { transform: rotate(-26deg); opacity: 0; }
+        to   { transform: rotate(0deg); opacity: 1; }
+      }
+      @keyframes twinkle {
+        0%, 100% { transform: scale(.55); opacity: .35; }
+        50% { transform: scale(1.1); opacity: 1; }
+      }
+
+      .hint {
+        text-align: center;
+        min-height: 30px;
+        font-size: 17px;
+        font-weight: 600;
+        color: var(--ink-soft);
+        margin: 2px 0 0;
+      }
+      .hint .word {
+        font-family: &quot;Great Vibes&quot;, cursive;
+        font-size: 32px;
+        color: var(--accent-deep);
+        vertical-align: -6px;
+      }
+
+      /* falling petals &amp; hearts */
+      #rain { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 5; }
+      .petal, .heart { position: absolute; top: -40px; will-change: transform, opacity; }
+      .petal {
+        border-radius: 85% 4% 85% 4%;
+        background: linear-gradient(135deg, #ffc2d1, #fb6f92);
+        opacity: .9;
+      }
+      .heart {
+        background-image: url(&quot;data:image/svg+xml,%3Csvg xmlns=&#x27;http://www.w3.org/2000/svg&#x27; viewBox=&#x27;0 0 32 30&#x27;%3E%3Cpath d=&#x27;M16 28C6 20 1 14.5 1 8.8 1 4.4 4.4 1 8.6 1c3 0 6 1.8 7.4 4.4C17.4 2.8 20.4 1 23.4 1 27.6 1 31 4.4 31 8.8c0 5.7-5 11.2-15 19.2z&#x27; fill=&#x27;%23e75480&#x27;/%3E%3C/svg%3E&quot;);
+        background-size: contain;
+        background-repeat: no-repeat;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .sway, .sparkle { animation: none; }
+        .play .flower, .play .leaf, .play .breath, .play .wrap, .play .tag { animation: none; }
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class=&quot;bokeh&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;rain&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+
+    &lt;main&gt;
+      &lt;section class=&quot;intro&quot;&gt;
+        &lt;h1&gt;Angelikának&lt;/h1&gt;
+        &lt;p class=&quot;subtitle&quot;&gt;Egy rózsaszín csokor, ami sosem hervad el.&lt;/p&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;details&quot;&gt;
+
+        &lt;div class=&quot;card&quot;&gt;
+          &lt;p&gt;
+            Angelika, ezt a csokrot neked készítettem. Nem kell vázába tenni,
+            nem kell locsolni — minden szirma úgy marad, ahogy most nyílik.
+            Bármikor ránézel, jusson eszedbe, mennyire fontos vagy nekem.
+          &lt;/p&gt;
+          &lt;p class=&quot;signature&quot;&gt;— Márió&lt;/p&gt;
+        &lt;/div&gt;
+
+        &lt;span class=&quot;code-chip&quot;&gt;csokor.hervad = &lt;b&gt;False&lt;/b&gt; &amp;nbsp;# örökké neked&lt;/span&gt;
+
+        &lt;div class=&quot;actions&quot;&gt;
+          &lt;button class=&quot;btn-primary&quot; id=&quot;showerBtn&quot; type=&quot;button&quot;&gt;Szórj szirmokat&lt;/button&gt;
+          &lt;button class=&quot;btn-ghost&quot; id=&quot;replayBtn&quot; type=&quot;button&quot;&gt;Nyíljon újra&lt;/button&gt;
+        &lt;/div&gt;
+      &lt;/section&gt;
+
+      &lt;section class=&quot;bouquet-col&quot;&gt;
+        &lt;div class=&quot;sway&quot; id=&quot;swayBox&quot;&gt;
+          &lt;svg id=&quot;bouquet&quot; viewBox=&quot;0 0 600 730&quot; role=&quot;img&quot;
+               aria-label=&quot;Rózsaszín virágcsokor rózsákkal, bazsarózsákkal és tulipánokkal, Angelikának címkézve&quot;&gt;&lt;/svg&gt;
+        &lt;/div&gt;
+        &lt;p class=&quot;hint&quot; id=&quot;hint&quot; aria-live=&quot;polite&quot;&gt;Koppints egy virágra…&lt;/p&gt;
+      &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;script&gt;
+      (function () {
+        &quot;use strict&quot;;
+        var reduced = window.matchMedia(&quot;(prefers-reduced-motion: reduce)&quot;).matches;
+
+        /* ---------- bokeh ---------- */
+        var bokeh = document.querySelector(&quot;.bokeh&quot;);
+        for (var i = 0; i &lt; 16; i++) {
+          var s = document.createElement(&quot;span&quot;);
+          var size = 40 + Math.random() * 130;
+          s.style.width = s.style.height = size + &quot;px&quot;;
+          s.style.left = Math.random() * 100 + &quot;%&quot;;
+          s.style.top = Math.random() * 100 + &quot;%&quot;;
+          bokeh.appendChild(s);
+        }
+
+        /* ---------- bouquet drawing ---------- */
+        // pink palettes: [outer, mid, inner, line]
+        var PALETTES = [
+          [&quot;#ff8fab&quot;, &quot;#ffb3c6&quot;, &quot;#ffc2d1&quot;, &quot;#e75480&quot;],
+          [&quot;#fb6f92&quot;, &quot;#ff8fab&quot;, &quot;#ffb3c6&quot;, &quot;#c93a68&quot;],
+          [&quot;#ffb3c6&quot;, &quot;#ffc2d1&quot;, &quot;#ffe5ec&quot;, &quot;#fb6f92&quot;],
+          [&quot;#e75480&quot;, &quot;#fb6f92&quot;, &quot;#ff8fab&quot;, &quot;#b02a55&quot;],
+          [&quot;#ffc2d1&quot;, &quot;#ffe5ec&quot;, &quot;#fff0f3&quot;, &quot;#ff8fab&quot;]
+        ];
+        var GREENS = [&quot;#4e7d5a&quot;, &quot;#5f9270&quot;, &quot;#74a57f&quot;, &quot;#3e6b4c&quot;];
+
+        function petalPath(r, w) {
+          // petal pointing up, base at origin, tip at (0,-r)
+          var x = r * w;
+          return &quot;M0,0 C&quot; + (-x) + &quot;,&quot; + (-r * 0.28) + &quot; &quot; + (-x * 1.05) + &quot;,&quot; + (-r * 0.78) +
+                 &quot; 0,&quot; + (-r) + &quot; C&quot; + (x * 1.05) + &quot;,&quot; + (-r * 0.78) + &quot; &quot; + x + &quot;,&quot; + (-r * 0.28) + &quot; 0,0 Z&quot;;
+        }
+
+        function rose(cx, cy, r, pal, delay) {
+          var out = &#x27;&lt;g transform=&quot;translate(&#x27; + cx + &quot;,&quot; + cy + &#x27;)&quot;&gt;&lt;g class=&quot;flower&quot; style=&quot;--d:&#x27; + delay + &#x27;s&quot;&gt;&#x27;;
+          var k, a;
+          for (k = 0; k &lt; 6; k++) {
+            a = k * 60 + 12;
+            out += &#x27;&lt;path d=&quot;&#x27; + petalPath(r, 0.52) + &#x27;&quot; fill=&quot;&#x27; + pal[0] + &#x27;&quot; stroke=&quot;&#x27; + pal[3] +
+                   &#x27;&quot; stroke-width=&quot;1.6&quot; transform=&quot;rotate(&#x27; + a + &#x27;)&quot;/&gt;&#x27;;
+          }
+          for (k = 0; k &lt; 5; k++) {
+            a = k * 72 + 40;
+            out += &#x27;&lt;path d=&quot;&#x27; + petalPath(r * 0.66, 0.55) + &#x27;&quot; fill=&quot;&#x27; + pal[1] + &#x27;&quot; stroke=&quot;&#x27; + pal[3] +
+                   &#x27;&quot; stroke-width=&quot;1.4&quot; transform=&quot;rotate(&#x27; + a + &#x27;)&quot;/&gt;&#x27;;
+          }
+          out += &#x27;&lt;circle r=&quot;&#x27; + r * 0.34 + &#x27;&quot; fill=&quot;&#x27; + pal[2] + &#x27;&quot; stroke=&quot;&#x27; + pal[3] + &#x27;&quot; stroke-width=&quot;1.4&quot;/&gt;&#x27;;
+          // spiral heart of the rose
+          var sp = &quot;M0,0 &quot;;
+          for (var t = 0; t &lt;= 4.6; t += 0.35) {
+            var rad = r * 0.055 * t;
+            sp += &quot;L&quot; + (Math.cos(t * 1.9) * rad).toFixed(1) + &quot;,&quot; + (Math.sin(t * 1.9) * rad).toFixed(1) + &quot; &quot;;
+          }
+          out += &#x27;&lt;path d=&quot;&#x27; + sp + &#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27; + pal[3] + &#x27;&quot; stroke-width=&quot;2.2&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27;;
+          return out + &quot;&lt;/g&gt;&lt;/g&gt;&quot;;
+        }
+
+        function peony(cx, cy, r, pal, delay) {
+          var out = &#x27;&lt;g transform=&quot;translate(&#x27; + cx + &quot;,&quot; + cy + &#x27;)&quot;&gt;&lt;g class=&quot;flower&quot; style=&quot;--d:&#x27; + delay + &#x27;s&quot;&gt;&#x27;;
+          var k, a;
+          for (k = 0; k &lt; 12; k++) {
+            a = k * 30;
+            out += &#x27;&lt;path d=&quot;&#x27; + petalPath(r, 0.34) + &#x27;&quot; fill=&quot;&#x27; + pal[0] + &#x27;&quot; stroke=&quot;&#x27; + pal[3] +
+                   &#x27;&quot; stroke-width=&quot;1.2&quot; transform=&quot;rotate(&#x27; + a + &#x27;)&quot;/&gt;&#x27;;
+          }
+          for (k = 0; k &lt; 9; k++) {
+            a = k * 40 + 18;
+            out += &#x27;&lt;path d=&quot;&#x27; + petalPath(r * 0.68, 0.4) + &#x27;&quot; fill=&quot;&#x27; + pal[1] + &#x27;&quot; stroke=&quot;&#x27; + pal[3] +
+                   &#x27;&quot; stroke-width=&quot;1.1&quot; transform=&quot;rotate(&#x27; + a + &#x27;)&quot;/&gt;&#x27;;
+          }
+          for (k = 0; k &lt; 6; k++) {
+            a = k * 60 + 8;
+            out += &#x27;&lt;path d=&quot;&#x27; + petalPath(r * 0.4, 0.5) + &#x27;&quot; fill=&quot;&#x27; + pal[2] + &#x27;&quot; transform=&quot;rotate(&#x27; + a + &#x27;)&quot;/&gt;&#x27;;
+          }
+          out += &#x27;&lt;circle r=&quot;&#x27; + r * 0.13 + &#x27;&quot; fill=&quot;#ffd166&quot;/&gt;&#x27;;
+          for (k = 0; k &lt; 7; k++) {
+            a = k * (Math.PI * 2 / 7);
+            out += &#x27;&lt;circle cx=&quot;&#x27; + (Math.cos(a) * r * 0.2).toFixed(1) + &#x27;&quot; cy=&quot;&#x27; + (Math.sin(a) * r * 0.2).toFixed(1) +
+                   &#x27;&quot; r=&quot;&#x27; + r * 0.055 + &#x27;&quot; fill=&quot;#f4a259&quot;/&gt;&#x27;;
+          }
+          return out + &quot;&lt;/g&gt;&lt;/g&gt;&quot;;
+        }
+
+        function tulip(cx, cy, r, pal, delay) {
+          var out = &#x27;&lt;g transform=&quot;translate(&#x27; + cx + &quot;,&quot; + cy + &#x27;)&quot;&gt;&lt;g class=&quot;flower&quot; style=&quot;--d:&#x27; + delay + &#x27;s&quot;&gt;&#x27;;
+          out += &#x27;&lt;path d=&quot;&#x27; + petalPath(r * 1.05, 0.42) + &#x27;&quot; fill=&quot;&#x27; + pal[0] + &#x27;&quot; stroke=&quot;&#x27; + pal[3] +
+                 &#x27;&quot; stroke-width=&quot;1.5&quot; transform=&quot;rotate(-34)&quot;/&gt;&#x27;;
+          out += &#x27;&lt;path d=&quot;&#x27; + petalPath(r * 1.05, 0.42) + &#x27;&quot; fill=&quot;&#x27; + pal[0] + &#x27;&quot; stroke=&quot;&#x27; + pal[3] +
+                 &#x27;&quot; stroke-width=&quot;1.5&quot; transform=&quot;rotate(34)&quot;/&gt;&#x27;;
+          out += &#x27;&lt;path d=&quot;&#x27; + petalPath(r * 1.18, 0.46) + &#x27;&quot; fill=&quot;&#x27; + pal[1] + &#x27;&quot; stroke=&quot;&#x27; + pal[3] +
+                 &#x27;&quot; stroke-width=&quot;1.5&quot;/&gt;&#x27;;
+          out += &#x27;&lt;path d=&quot;M0,&#x27; + (-r * 0.08) + &quot; C&quot; + (-r * 0.16) + &quot;,&quot; + (-r * 0.5) + &quot; &quot; + (-r * 0.1) + &quot;,&quot; +
+                 (-r * 0.85) + &quot; 0,&quot; + (-r * 1.05) + &#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27; + pal[3] +
+                 &#x27;&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.65&quot;/&gt;&#x27;;
+          out += &#x27;&lt;path d=&quot;M0,&#x27; + (-r * 0.08) + &quot; C&quot; + (r * 0.16) + &quot;,&quot; + (-r * 0.5) + &quot; &quot; + (r * 0.1) + &quot;,&quot; +
+                 (-r * 0.85) + &quot; 0,&quot; + (-r * 1.05) + &#x27;&quot; fill=&quot;none&quot; stroke=&quot;&#x27; + pal[3] +
+                 &#x27;&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.65&quot;/&gt;&#x27;;
+          return out + &quot;&lt;/g&gt;&lt;/g&gt;&quot;;
+        }
+
+        function leaf(cx, cy, len, angle, green, delay) {
+          var w = len * 0.21;
+          return &#x27;&lt;g transform=&quot;translate(&#x27; + cx + &quot;,&quot; + cy + &quot;) rotate(&quot; + angle + &#x27;)&quot;&gt;&lt;g class=&quot;leaf&quot; style=&quot;--d:&#x27; + delay + &#x27;s&quot;&gt;&#x27; +
+            &#x27;&lt;path d=&quot;M0,0 C&#x27; + (-w) + &quot;,&quot; + (-len * 0.35) + &quot; &quot; + (-w * 0.7) + &quot;,&quot; + (-len * 0.85) +
+            &quot; 0,&quot; + (-len) + &quot; C&quot; + (w * 0.7) + &quot;,&quot; + (-len * 0.85) + &quot; &quot; + w + &quot;,&quot; + (-len * 0.35) + &quot; 0,0 Z&quot; +
+            &#x27;&quot; fill=&quot;&#x27; + green + &#x27;&quot;/&gt;&#x27; +
+            &#x27;&lt;path d=&quot;M0,-6 L0,&#x27; + (-len + 10) + &#x27;&quot; stroke=&quot;rgba(255,255,255,.45)&quot; stroke-width=&quot;2.4&quot; stroke-linecap=&quot;round&quot;/&gt;&lt;/g&gt;&lt;/g&gt;&#x27;;
+        }
+
+        function breath(cx, cy, delay) {
+          var out = &#x27;&lt;g class=&quot;breath&quot; style=&quot;--d:&#x27; + delay + &#x27;s&quot;&gt;&#x27;;
+          var pts = [[0,0],[-16,-12],[15,-14],[-8,-26],[10,-30],[0,-40],[-22,2],[22,0]];
+          pts.forEach(function (p) {
+            out += &#x27;&lt;line x1=&quot;&#x27; + cx + &#x27;&quot; y1=&quot;&#x27; + (cy + 26) + &#x27;&quot; x2=&quot;&#x27; + (cx + p[0]) + &#x27;&quot; y2=&quot;&#x27; + (cy + p[1]) +
+                   &#x27;&quot; stroke=&quot;#7fae8c&quot; stroke-width=&quot;1.6&quot;/&gt;&#x27;;
+          });
+          pts.forEach(function (p, idx) {
+            out += &#x27;&lt;circle cx=&quot;&#x27; + (cx + p[0]) + &#x27;&quot; cy=&quot;&#x27; + (cy + p[1]) + &#x27;&quot; r=&quot;&#x27; + (idx % 3 === 0 ? 6 : 4.6) +
+                   &#x27;&quot; fill=&quot;#fff7fa&quot; stroke=&quot;#ffb3c6&quot; stroke-width=&quot;1.2&quot;/&gt;&#x27;;
+          });
+          return out + &quot;&lt;/g&gt;&quot;;
+        }
+
+        function sparkle(cx, cy, r, delay) {
+          return &#x27;&lt;g transform=&quot;translate(&#x27; + cx + &quot;,&quot; + cy + &#x27;)&quot;&gt;&lt;path class=&quot;sparkle&quot; style=&quot;--d:&#x27; + delay + &#x27;s&quot; d=&quot;M0,&#x27; + (-r) +
+            &quot; C&quot; + (r * 0.18) + &quot;,&quot; + (-r * 0.18) + &quot; &quot; + (r * 0.18) + &quot;,&quot; + (-r * 0.18) + &quot; &quot; + r + &quot;,0&quot; +
+            &quot; C&quot; + (r * 0.18) + &quot;,&quot; + (r * 0.18) + &quot; &quot; + (r * 0.18) + &quot;,&quot; + (r * 0.18) + &quot; 0,&quot; + r +
+            &quot; C&quot; + (-r * 0.18) + &quot;,&quot; + (r * 0.18) + &quot; &quot; + (-r * 0.18) + &quot;,&quot; + (r * 0.18) + &quot; &quot; + (-r) + &quot;,0&quot; +
+            &quot; C&quot; + (-r * 0.18) + &quot;,&quot; + (-r * 0.18) + &quot; &quot; + (-r * 0.18) + &quot;,&quot; + (-r * 0.18) + &quot; 0,&quot; + (-r) +
+            &#x27; Z&quot; fill=&quot;#ffd9a0&quot;/&gt;&lt;/g&gt;&#x27;;
+        }
+
+        // flowers: [type, cx, cy, r, paletteIndex]
+        var FLOWERS = [
+          [&quot;rose&quot;,  145, 240, 58, 1],
+          [&quot;rose&quot;,  455, 240, 58, 0],
+          [&quot;peony&quot;, 222, 165, 62, 2],
+          [&quot;rose&quot;,  378, 165, 62, 3],
+          [&quot;rose&quot;,  300, 130, 68, 0],
+          [&quot;tulip&quot;, 108, 330, 50, 1],
+          [&quot;tulip&quot;, 492, 330, 50, 3],
+          [&quot;rose&quot;,  195, 272, 64, 4],
+          [&quot;peony&quot;, 405, 272, 64, 0],
+          [&quot;peony&quot;, 300, 228, 72, 1],
+          [&quot;peony&quot;, 165, 378, 54, 0],
+          [&quot;rose&quot;,  435, 378, 54, 2],
+          [&quot;rose&quot;,  245, 340, 62, 3],
+          [&quot;tulip&quot;, 358, 344, 52, 0],
+          [&quot;rose&quot;,  300, 398, 58, 1]
+        ];
+
+        var svg = &quot;&quot;;
+        svg += &quot;&lt;defs&gt;&quot; +
+          &#x27;&lt;linearGradient id=&quot;paperBack&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&#x27; +
+          &#x27;&lt;stop offset=&quot;0&quot; stop-color=&quot;#fb6f92&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#c93a68&quot;/&gt;&lt;/linearGradient&gt;&#x27; +
+          &#x27;&lt;linearGradient id=&quot;paperFront&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;0&quot; y2=&quot;1&quot;&gt;&#x27; +
+          &#x27;&lt;stop offset=&quot;0&quot; stop-color=&quot;#ffc2d1&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#ff8fab&quot;/&gt;&lt;/linearGradient&gt;&#x27; +
+          &#x27;&lt;linearGradient id=&quot;ribbon&quot; x1=&quot;0&quot; y1=&quot;0&quot; x2=&quot;1&quot; y2=&quot;1&quot;&gt;&#x27; +
+          &#x27;&lt;stop offset=&quot;0&quot; stop-color=&quot;#e75480&quot;/&gt;&lt;stop offset=&quot;1&quot; stop-color=&quot;#b02a55&quot;/&gt;&lt;/linearGradient&gt;&#x27; +
+          &quot;&lt;/defs&gt;&quot;;
+
+        // stems
+        FLOWERS.forEach(function (f) {
+          var bend = (f[1] - 300) * 0.25;
+          svg += &#x27;&lt;path d=&quot;M&#x27; + f[1] + &quot;,&quot; + (f[2] + f[3] * 0.4) +
+                 &quot; Q&quot; + (300 + bend) + &quot;,430 300,545&quot; +
+                 &#x27;&quot; fill=&quot;none&quot; stroke=&quot;#4e7d5a&quot; stroke-width=&quot;5&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.85&quot;/&gt;&#x27;;
+        });
+
+        // back wrapping paper
+        svg += &#x27;&lt;g class=&quot;wrap&quot;&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M128,368 Q300,438 472,368 L338,688 Q300,706 262,688 Z&quot; fill=&quot;url(#paperBack)&quot;/&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M128,368 Q300,438 472,368 L452,398 Q300,464 148,398 Z&quot; fill=&quot;#e75480&quot; opacity=&quot;.55&quot;/&gt;&#x27; +
+          &quot;&lt;/g&gt;&quot;;
+
+        // leaves behind the blooms, fanning from the bouquet&#x27;s heart
+        svg += leaf(300, 410, 272, -58, GREENS[0], 0.1);
+        svg += leaf(300, 410, 272, 58, GREENS[0], 0.12);
+        svg += leaf(300, 410, 302, -38, GREENS[1], 0.08);
+        svg += leaf(300, 410, 302, 38, GREENS[1], 0.09);
+        svg += leaf(300, 410, 318, -18, GREENS[2], 0.06);
+        svg += leaf(300, 410, 318, 18, GREENS[2], 0.07);
+        svg += leaf(300, 410, 328, 0, GREENS[3], 0.05);
+
+        // baby&#x27;s breath
+        svg += breath(118, 208, 0.55);
+        svg += breath(482, 208, 0.6);
+        svg += breath(208, 96, 0.5);
+        svg += breath(392, 96, 0.52);
+        svg += breath(96, 300, 0.65);
+        svg += breath(504, 300, 0.68);
+
+        // blooms, back to front
+        FLOWERS.forEach(function (f, idx) {
+          var delay = (0.15 + idx * 0.055).toFixed(2);
+          if (f[0] === &quot;rose&quot;) svg += rose(f[1], f[2], f[3], PALETTES[f[4]], delay);
+          else if (f[0] === &quot;peony&quot;) svg += peony(f[1], f[2], f[3], PALETTES[f[4]], delay);
+          else svg += tulip(f[1], f[2], f[3], PALETTES[f[4]], delay);
+        });
+
+        // front wrapping paper + fold shading
+        svg += &#x27;&lt;g class=&quot;wrap&quot;&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M182,416 Q300,474 418,416 L330,676 Q300,692 270,676 Z&quot; fill=&quot;url(#paperFront)&quot;/&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M182,416 Q240,446 300,456 L300,684 Q286,688 270,676 Z&quot; fill=&quot;#ff8fab&quot; opacity=&quot;.45&quot;/&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M418,416 Q360,446 300,456 L300,684 Q314,688 330,676 Z&quot; fill=&quot;#fb6f92&quot; opacity=&quot;.35&quot;/&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M182,416 Q300,474 418,416&quot; fill=&quot;none&quot; stroke=&quot;#fff0f3&quot; stroke-width=&quot;4&quot; stroke-linecap=&quot;round&quot; opacity=&quot;.8&quot;/&gt;&#x27; +
+          &quot;&lt;/g&gt;&quot;;
+
+        // ribbon bow
+        svg += &#x27;&lt;g class=&quot;wrap&quot;&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M296,556 C268,596 252,632 246,664 L272,652 L282,676 C290,636 296,596 300,566 Z&quot; fill=&quot;url(#ribbon)&quot;/&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M304,556 C332,596 348,632 354,664 L328,652 L318,676 C310,636 304,596 300,566 Z&quot; fill=&quot;url(#ribbon)&quot;/&gt;&#x27; +
+          &#x27;&lt;ellipse cx=&quot;252&quot; cy=&quot;540&quot; rx=&quot;52&quot; ry=&quot;30&quot; fill=&quot;url(#ribbon)&quot; transform=&quot;rotate(-24 252 540)&quot;/&gt;&#x27; +
+          &#x27;&lt;ellipse cx=&quot;348&quot; cy=&quot;540&quot; rx=&quot;52&quot; ry=&quot;30&quot; fill=&quot;url(#ribbon)&quot; transform=&quot;rotate(24 348 540)&quot;/&gt;&#x27; +
+          &#x27;&lt;ellipse cx=&quot;252&quot; cy=&quot;540&quot; rx=&quot;30&quot; ry=&quot;16&quot; fill=&quot;#fb6f92&quot; transform=&quot;rotate(-24 252 540)&quot;/&gt;&#x27; +
+          &#x27;&lt;ellipse cx=&quot;348&quot; cy=&quot;540&quot; rx=&quot;30&quot; ry=&quot;16&quot; fill=&quot;#fb6f92&quot; transform=&quot;rotate(24 348 540)&quot;/&gt;&#x27; +
+          &#x27;&lt;circle cx=&quot;300&quot; cy=&quot;548&quot; r=&quot;19&quot; fill=&quot;#c93a68&quot;/&gt;&#x27; +
+          &#x27;&lt;circle cx=&quot;300&quot; cy=&quot;548&quot; r=&quot;19&quot; fill=&quot;none&quot; stroke=&quot;#ffb3c6&quot; stroke-width=&quot;2.5&quot; stroke-dasharray=&quot;4 5&quot;/&gt;&#x27; +
+          &quot;&lt;/g&gt;&quot;;
+
+        // gift tag
+        svg += &#x27;&lt;g class=&quot;tag&quot;&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M312,556 C348,572 366,584 378,600&quot; fill=&quot;none&quot; stroke=&quot;#c93a68&quot; stroke-width=&quot;2.6&quot; stroke-dasharray=&quot;1 6&quot; stroke-linecap=&quot;round&quot;/&gt;&#x27; +
+          &#x27;&lt;g transform=&quot;rotate(11 440 636)&quot;&gt;&#x27; +
+          &#x27;&lt;rect x=&quot;358&quot; y=&quot;598&quot; width=&quot;160&quot; height=&quot;74&quot; rx=&quot;12&quot; fill=&quot;#fff7fa&quot; stroke=&quot;#ff8fab&quot; stroke-width=&quot;2.5&quot;/&gt;&#x27; +
+          &#x27;&lt;circle cx=&quot;374&quot; cy=&quot;614&quot; r=&quot;5.5&quot; fill=&quot;none&quot; stroke=&quot;#e75480&quot; stroke-width=&quot;2.5&quot;/&gt;&#x27; +
+          &#x27;&lt;text x=&quot;442&quot; y=&quot;638&quot; text-anchor=&quot;middle&quot; font-family=&quot;\&#x27;Great Vibes\&#x27;, cursive&quot; font-size=&quot;29&quot; fill=&quot;#c93a68&quot;&gt;Angelikának&lt;/text&gt;&#x27; +
+          &#x27;&lt;path d=&quot;M0,10 C-9,2 -13,-2 -13,-7 C-13,-11 -10,-14 -6.5,-14 C-3.8,-14 -1.2,-12.4 0,-10 C1.2,-12.4 3.8,-14 6.5,-14 C10,-14 13,-11 13,-7 C13,-2 9,2 0,10 Z&quot; fill=&quot;#e75480&quot; transform=&quot;translate(442,658) scale(0.85)&quot;/&gt;&#x27; +
+          &quot;&lt;/g&gt;&lt;/g&gt;&quot;;
+
+        // sparkles
+        svg += sparkle(96, 128, 15, 0);
+        svg += sparkle(508, 118, 18, 0.7);
+        svg += sparkle(448, 66, 12, 1.3);
+        svg += sparkle(150, 62, 12, 1.9);
+        svg += sparkle(540, 262, 13, 0.4);
+        svg += sparkle(60, 262, 13, 1.1);
+
+        var bouquet = document.getElementById(&quot;bouquet&quot;);
+        bouquet.innerHTML = svg;
+
+        var swayBox = document.getElementById(&quot;swayBox&quot;);
+        function playBloom() {
+          swayBox.classList.remove(&quot;play&quot;);
+          void swayBox.offsetWidth; // restart CSS animations
+          swayBox.classList.add(&quot;play&quot;);
+        }
+        playBloom();
+
+        /* ---------- petal rain ---------- */
+        var rain = document.getElementById(&quot;rain&quot;);
+        function spawn(kind, x, y, burst) {
+          var el = document.createElement(&quot;div&quot;);
+          el.className = kind;
+          var size = kind === &quot;heart&quot; ? 14 + Math.random() * 16 : 12 + Math.random() * 16;
+          el.style.width = size + &quot;px&quot;;
+          el.style.height = size + &quot;px&quot;;
+          el.style.left = x + &quot;px&quot;;
+          el.style.top = y + &quot;px&quot;;
+          if (kind === &quot;petal&quot;) {
+            var shades = [&quot;linear-gradient(135deg,#ffc2d1,#fb6f92)&quot;,
+                          &quot;linear-gradient(135deg,#ffe5ec,#ff8fab)&quot;,
+                          &quot;linear-gradient(135deg,#ff8fab,#e75480)&quot;];
+            el.style.background = shades[Math.floor(Math.random() * shades.length)];
+          }
+          rain.appendChild(el);
+
+          var drift = (Math.random() - 0.5) * (burst ? 340 : 190);
+          var fall = burst ? 240 + Math.random() * 320
+                           : window.innerHeight - y + 90;
+          var spin = (Math.random() - 0.5) * 560;
+          var dur = burst ? 1900 + Math.random() * 1300 : 5200 + Math.random() * 3400;
+          var rise = burst ? -(60 + Math.random() * 110) : 0;
+
+          var anim = el.animate([
+            { transform: &quot;translate(0,0) rotate(0deg)&quot;, opacity: 0 },
+            { transform: &quot;translate(&quot; + drift * 0.35 + &quot;px,&quot; + (rise + fall * 0.22) + &quot;px) rotate(&quot; + spin * 0.4 + &quot;deg)&quot;, opacity: 1, offset: 0.22 },
+            { transform: &quot;translate(&quot; + drift * 0.75 + &quot;px,&quot; + (rise + fall * 0.62) + &quot;px) rotate(&quot; + spin * 0.75 + &quot;deg)&quot;, opacity: 1, offset: 0.65 },
+            { transform: &quot;translate(&quot; + drift + &quot;px,&quot; + (rise + fall) + &quot;px) rotate(&quot; + spin + &quot;deg)&quot;, opacity: 0 }
+          ], { duration: dur, easing: &quot;cubic-bezier(.25,.6,.45,1)&quot; });
+          anim.onfinish = function () { el.remove(); };
+        }
+
+        function shower(count) {
+          if (reduced) return;
+          for (var j = 0; j &lt; count; j++) {
+            (function (j) {
+              setTimeout(function () {
+                var kind = Math.random() &lt; 0.22 ? &quot;heart&quot; : &quot;petal&quot;;
+                spawn(kind, Math.random() * window.innerWidth, -40, false);
+              }, j * 55);
+            })(j);
+          }
+        }
+
+        document.getElementById(&quot;showerBtn&quot;).addEventListener(&quot;click&quot;, function () { shower(30); });
+        document.getElementById(&quot;replayBtn&quot;).addEventListener(&quot;click&quot;, function () {
+          playBloom();
+          shower(12);
+        });
+
+        // gentle ambient petals + an opening shower
+        if (!reduced) {
+          setTimeout(function () { shower(16); }, 700);
+          setInterval(function () {
+            if (document.visibilityState === &quot;visible&quot;) {
+              spawn(Math.random() &lt; 0.15 ? &quot;heart&quot; : &quot;petal&quot;,
+                    Math.random() * window.innerWidth, -40, false);
+            }
+          }, 2600);
+        }
+
+        /* ---------- tapping a flower ---------- */
+        var WORDS = [&quot;gyönyörű&quot;, &quot;kedves&quot;, &quot;mosolygós&quot;, &quot;édes&quot;, &quot;csodálatos&quot;,
+                     &quot;ragyogó&quot;, &quot;szerethető&quot;, &quot;különleges&quot;, &quot;aranyos&quot;, &quot;bájos&quot;];
+        var wordIdx = 0;
+        var hint = document.getElementById(&quot;hint&quot;);
+
+        bouquet.addEventListener(&quot;click&quot;, function (ev) {
+          var flower = ev.target.closest ? ev.target.closest(&quot;.flower&quot;) : null;
+          if (!flower) return;
+          if (!reduced) {
+            flower.animate([
+              { transform: &quot;scale(1)&quot; },
+              { transform: &quot;scale(1.16) rotate(4deg)&quot; },
+              { transform: &quot;scale(1)&quot; }
+            ], { duration: 520, easing: &quot;cubic-bezier(.34,1.56,.64,1)&quot; });
+            for (var j = 0; j &lt; 7; j++) {
+              spawn(j % 3 === 0 ? &quot;heart&quot; : &quot;petal&quot;, ev.clientX, ev.clientY, true);
+            }
+          }
+          hint.innerHTML = &quot;Angelika, te vagy a leg&lt;span class=\&quot;word\&quot;&gt;&quot; +
+            WORDS[wordIdx % WORDS.length] + &quot;&lt;/span&gt; virág.&quot;;
+          wordIdx++;
+        });
+      })();
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+"></iframe>
+</section>
+
+<section id="ascii-sziv">
+<h2>ASCII szív — I love you</h2>
+<p class="desc">Matrix-esőből áll össze az ASCII szív, körülötte sok nyelven: Szeretlek. A végén mini szívek szállnak fel.</p>
+<div class="stage"><canvas id="cHeart" width="720" height="700" aria-label="ASCII szív animáció"></canvas></div>
+<div class="controls"><button type="button" data-replay="heart">Újraindítás</button></div>
+<pre>javac -encoding UTF-8 Heart.java &amp;&amp; java Heart</pre>
+</section>
+
+<section id="ascii-3d">
+<h2>ASCII 3D forgó szív</h2>
+<p class="desc">Valódi 3D szív ASCII karakterekből, rózsaszín matrix-esővel, „I Love” felirattal és gépelt többnyelvű sorokkal. Húzva forgathatod.</p>
+<div class="stage"><canvas id="cAscii3D" class="draggable" width="880" height="858" aria-label="ASCII 3D forgó szív animáció"></canvas></div>
+<div class="controls"><button type="button" data-replay="ascii3d">Újraindítás</button><button type="button" class="ghost" data-pause="ascii3d">Szünet</button></div>
+<pre>javac -encoding UTF-8 Heart3DAscii.java &amp;&amp; java Heart3DAscii</pre>
+</section>
+
+<section id="ascii-anim">
+<h2>ASCII szív animáció — I love you Angelika M+A</h2>
+<p class="desc">A felirat karakterei szívvé repülnek össze, majd dobogó ASCII szív jelenik meg, körülötte 30 nyelven gépelődik ki: I love you Angelika M+A.</p>
+<div class="stage"><canvas id="cAsciiAnim" width="720" height="704" aria-label="ASCII szív animáció"></canvas></div>
+<div class="controls"><button type="button" data-replay="asciianim">Újraindítás</button></div>
+<pre>python heart_ascii.py out.mp4</pre>
+</section>
+</main>
+<footer><p>Horváth Márió | Szeretettel Angelikának <span class="heart">♥</span></p></footer>
 
 <script>
-(function() {
-    const c = document.getElementById("c3d");
-    const ctx = c.getContext("2d");
-    const W=c.width, H=c.height;
-    const points = [];
-    function F(x,y,z) {
-        const s = x*x + 2.25*y*y + z*z - 1;
-        return s*s*s - (x*x + 0.1125*y*y)*z*z*z;
+"use strict";
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lerp=(a,b,u)=>a+(b-a)*u;
+const smooth=u=>{u=clamp(u,0,1);return u*u*(3-2*u);};
+const smooth5=u=>{u=clamp(u,0,1);return u*u*u*(u*(u*6-15)+10);};
+function mulberry(seed){return function(){seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash3(a,b,c){let h=(a*374761393^b*668265263^c*1274126177)|0;h=Math.imul(h^(h>>>13),1274126177);return((h^(h>>>16))>>>0)/4294967295;}
+const heartF=(x,y,z)=>{const s=x*x+2.25*y*y+z*z-1;return s*s*s-(x*x+0.1125*y*y)*z*z*z;};
+function buildHeartPoints(TH,PH){
+  const pts=[];
+  for(let i=0;i<TH;i++){const th=2*Math.PI*i/TH,ct=Math.cos(th),st=Math.sin(th);
+    for(let j=0;j<PH;j++){const ph=Math.PI*(j+0.5)/PH,sp=Math.sin(ph);
+      const dx=sp*ct,dy=sp*st,dz=Math.cos(ph);let r=1.7,found=false;
+      for(;r>0.05;r-=0.012){if(heartF(r*dx,r*dy,r*dz)<0){found=true;break;}}
+      if(!found)continue;let lo=r,hi=r+0.012;
+      for(let k=0;k<14;k++){const m=(lo+hi)/2;if(heartF(m*dx,m*dy,m*dz)<0)lo=m;else hi=m;}
+      const rr=(lo+hi)/2,x=rr*dx,y=rr*dy,z=rr*dz;
+      const s=x*x+2.25*y*y+z*z-1,s2=s*s;
+      let fx=6*x*s2-2*x*z*z*z,fy=13.5*y*s2-0.225*y*z*z*z,fz=6*z*s2-3*(x*x+0.1125*y*y)*z*z;
+      const len=Math.hypot(fx,fy,fz)||1;
+      pts.push({x,y,z:z-0.1,nx:fx/len,ny:fy/len,nz:fz/len});
+    }}
+  return pts;
+}
+function textMask(W,H,text,font,baseY,GW,GH){
+  const cv=document.createElement("canvas");cv.width=W;cv.height=H;
+  const g=cv.getContext("2d",{willReadFrequently:true});
+  g.fillStyle="#fff";g.font=font;g.textAlign="center";g.textBaseline="alphabetic";
+  g.fillText(text,W/2,baseY);
+  const data=g.getImageData(0,0,W,H).data,out=new Float32Array(GW*GH);
+  const cw=W/GW,ch=H/GH;
+  for(let r=0;r<GH;r++)for(let c=0;c<GW;c++){let sum=0,n=0;
+    for(let sy=0;sy<3;sy++)for(let sx=0;sx<3;sx++){
+      const px=Math.min(W-1,Math.floor((c+(sx+0.5)/3)*cw)),py=Math.min(H-1,Math.floor((r+(sy+0.5)/3)*ch));
+      sum+=data[(py*W+px)*4+3]/255;n++;}
+    out[r*GW+c]=sum/n;}
+  return out;
+}
+/* Animáció-ütemező: csak a látható vásznakat rajzolja */
+const anims={};
+function registerAnim(key,canvas,draw){anims[key]={canvas,draw,t:0,visible:false,paused:false};}
+const io=new IntersectionObserver(es=>{for(const e of es){for(const k in anims)if(anims[k].canvas===e.target)anims[k].visible=e.isIntersecting;}},{threshold:0.04});
+let lastTs=performance.now();
+function frame(ts){
+  const dt=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts;
+  for(const k in anims){const a=anims[k];if(a.visible&&!a.paused){a.t+=dt;a.draw(a.t,dt);}}
+  requestAnimationFrame(frame);
+}
+document.querySelectorAll("[data-replay]").forEach(b=>b.addEventListener("click",()=>{const a=anims[b.dataset.replay];if(a){a.t=0;a.paused=false;a.draw(0,0);}}));
+document.querySelectorAll("[data-pause]").forEach(b=>b.addEventListener("click",()=>{const a=anims[b.dataset.pause];if(a){a.paused=!a.paused;b.textContent=a.paused?"Folytatás":"Szünet";}}));
+function addDrag(canvas,state){
+  let down=false,lx=0,ly=0;
+  canvas.addEventListener("pointerdown",e=>{down=true;lx=e.clientX;ly=e.clientY;canvas.setPointerCapture(e.pointerId);});
+  canvas.addEventListener("pointermove",e=>{if(!down)return;const r=canvas.getBoundingClientRect(),sx=canvas.width/r.width;
+    state.yaw+=(e.clientX-lx)*sx*0.008;state.pitch=clamp(state.pitch+(e.clientY-ly)*sx*0.008,-1.1,1.1);lx=e.clientX;ly=e.clientY;});
+  const end=()=>{down=false;};canvas.addEventListener("pointerup",end);canvas.addEventListener("pointercancel",end);
+  return()=>down;
+}
+function drawHeartShape(ctx,x,y,s,color,alpha){
+  ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();
+  ctx.moveTo(x,y+s*0.9);
+  ctx.bezierCurveTo(x-s*1.4,y+s*0.1,x-s*0.9,y-s*1.1,x,y-s*0.35);
+  ctx.bezierCurveTo(x+s*0.9,y-s*1.1,x+s*1.4,y+s*0.1,x,y+s*0.9);
+  ctx.fill();ctx.restore();
+}
+/* ===== 1. Heart3D.java — 3D forgó, dobogó szív ===== */
+(function(){
+  const c=document.getElementById("cHeart3D"),ctx=c.getContext("2d"),W=c.width,H=c.height;
+  const pts=buildHeartPoints(220,140),rnd=mulberry(7);
+  const petals=Array.from({length:70},()=>({x:rnd()*W,y:rnd()*H,vy:.5+rnd()*1.3,vx:(rnd()-.5)*.6,a:rnd()*6.28,rot:(rnd()-.5)*.05,s:5+rnd()*9}));
+  const minis=Array.from({length:20},()=>({x:rnd()*W,y:H+rnd()*120,sp:.4+rnd()*.7,ph:rnd()*6.28,s:7+rnd()*8}));
+  const sparks=Array.from({length:45},()=>({x:rnd()*W,y:rnd()*H,ph:rnd()*6.28,s:2+rnd()*4}));
+  const state={yaw:0.4,pitch:0.15};const isDown=addDrag(c,state);
+  registerAnim("heart3d",c,(t,dt)=>{
+    if(!isDown())state.yaw+=dt*0.35;
+    const ph=(t*1.1)%1,beat=Math.max(Math.exp(-12*ph),0.6*Math.exp(-14*Math.abs(ph-0.25)));
+    ctx.fillStyle="#0a000e";ctx.fillRect(0,0,W,H);
+    const g=ctx.createRadialGradient(W/2,H/2,40,W/2,H/2,380);
+    g.addColorStop(0,"rgba(255,70,120,"+(0.30+0.18*beat)+")");g.addColorStop(1,"rgba(255,70,120,0)");
+    ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+    for(const s of sparks){const a=.25+.75*Math.abs(Math.sin(t*2+s.ph));ctx.strokeStyle="rgba(255,220,235,"+a+")";ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.moveTo(s.x-s.s,s.y);ctx.lineTo(s.x+s.s,s.y);ctx.moveTo(s.x,s.y-s.s);ctx.lineTo(s.x,s.y+s.s);ctx.stroke();}
+    const cosY=Math.cos(state.yaw),sinY=Math.sin(state.yaw),cosP=Math.cos(state.pitch),sinP=Math.sin(state.pitch);
+    const S=300*(1+0.05*beat),la=t*0.5;
+    let lx=Math.cos(la)*0.6,ly=-0.7,lz=0.5+0.2*Math.sin(la);const ln=Math.hypot(lx,ly,lz);lx/=ln;ly/=ln;lz/=ln;
+    const sorted=[];
+    for(const p of pts){
+      const x1=p.x*cosY-p.y*sinY,y1=p.x*sinY+p.y*cosY;
+      const y2=y1*cosP-p.z*sinP,z2=y1*sinP+p.z*cosP;
+      const nx1=p.nx*cosY-p.ny*sinY,ny1=p.nx*sinY+p.ny*cosY;
+      const ny2=ny1*cosP-p.nz*sinP,nz2=ny1*sinP+p.nz*cosP;
+      if(ny2>0.3)continue;
+      const f=1/(1+0.10*y2),sx=W/2+x1*S*f,sy=H/2-z2*S*f+16;
+      if(sx<2||sx>=W-2||sy<2||sy>=H-2)continue;
+      const diff=Math.max(0,nx1*lx+ny2*ly+nz2*lz);
+      const rim=Math.pow(1-Math.max(0,-ny2),3);
+      const v=clamp(0.12+0.62*diff+0.30*rim+0.12*beat,0,1);
+      sorted.push({sx,sy,y2,v});
     }
-    const TH=140, PH=90;
-    for (let i=0; i<TH; i++) {
-        const th = 2*Math.PI*i/TH, ct=Math.cos(th), st=Math.sin(th);
-        for (let j=0; j<PH; j++) {
-            const ph = Math.PI*(j+0.5)/PH, sp=Math.sin(ph);
-            const dx=sp*ct, dy=sp*st, dz=Math.cos(ph);
-            let r=1.7, found=false;
-            for (; r>0.05; r-=0.016) if (F(r*dx,r*dy,r*dz)<0) { found=true; break; }
-            if (!found) continue;
-            let lo=r, hi=r+0.016;
-            for (let k=0; k<12; k++) {
-                const mid=(lo+hi)/2;
-                if (F(mid*dx,mid*dy,mid*dz)<0) lo=mid; else hi=mid;
-            }
-            const rr=(lo+hi)/2;
-            points.push({x:rr*dx, y:rr*dy, z:rr*dz-0.1});
-        }
+    sorted.sort((a,b)=>b.y2-a.y2);
+    for(const p of sorted){
+      const r=Math.round(95+160*p.v),gg=Math.round(14+150*p.v*p.v),b=Math.round(58+150*Math.pow(p.v,1.3));
+      ctx.fillStyle="rgb("+r+","+gg+","+b+")";
+      const s=2.2+2.4*p.v;ctx.fillRect(p.sx-s/2,p.sy-s/2,s,s);
     }
-    let t=0, yaw=0.4, pitch=0.15;
-    function loop() {
-        t += 0.016;
-        yaw += 0.007;
-        pitch = 0.12 + 0.08*Math.sin(t*0.5);
-        const beat = Math.exp(-10*((t*1.1)%1))*0.22;
-        ctx.fillStyle = "#1a0018";
-        ctx.fillRect(0,0,W,H);
-        const g = ctx.createRadialGradient(W/2,H/2,40,W/2,H/2,240);
-        g.addColorStop(0,"rgba(255,70,120,0.38)");
-        g.addColorStop(1,"rgba(255,70,120,0)");
-        ctx.fillStyle = g;
-        ctx.fillRect(0,0,W,H);
-        const cosY=Math.cos(yaw), sinY=Math.sin(yaw);
-        const cosP=Math.cos(pitch), sinP=Math.sin(pitch);
-        const S = 165*(1+0.07*beat);
-        for (const p of points) {
-            let x1=p.x*cosY-p.y*sinY, y1=p.x*sinY+p.y*cosY;
-            let y2=y1*cosP-p.z*sinP, z2=y1*sinP+p.z*cosP;
-            if (y2>0.3) continue;
-            const f=1/(1+0.10*y2);
-            const sx=W/2+x1*S*f, sy=H/2-z2*S*f+8;
-            if (sx<2||sx>=W-2||sy<2||sy>=H-2) continue;
-            const shade=0.30+0.70*Math.max(0,-y2);
-            ctx.fillStyle = `rgb(${Math.min(255,185+shade*70)},${Math.min(255,25+shade*75)},${Math.min(255,65+shade*55)})`;
-            ctx.fillRect(sx-1.3, sy-1.3, 2.6, 2.6);
-        }
-        ctx.font = "italic bold 24px serif";
-        ctx.fillStyle = "#ffb0c8";
-        ctx.fillText("Szeretlek Angelika ♥", W/2-130, 46);
-        requestAnimationFrame(loop);
-    }
-    loop();
+    for(const p of petals){p.y+=p.vy;p.x+=p.vx+Math.sin(t+p.y*0.01)*0.3;p.a+=p.rot;
+      if(p.y>H+16){p.y=-16;p.x=rnd()*W;}
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillStyle="rgba(255,90,140,.65)";
+      ctx.beginPath();ctx.ellipse(0,0,p.s/2,p.s*0.72,0,0,6.283);ctx.fill();ctx.restore();}
+    for(const m of minis){m.y-=m.sp;m.x+=Math.sin(t*2+m.ph)*0.4;
+      if(m.y<-24){m.y=H+18;m.x=rnd()*W;}
+      drawHeartShape(ctx,m.x,m.y,m.s,"#ff2860",0.85);}
+    ctx.textAlign="center";
+    ctx.font="italic bold 52px Georgia,serif";
+    ctx.fillStyle="rgba(0,0,0,.55)";ctx.fillText("Szeretlek Angelika",W/2+3,73);
+    const tg=ctx.createLinearGradient(0,24,0,76);tg.addColorStop(0,"#ffc9da");tg.addColorStop(1,"#ff5c8f");
+    ctx.fillStyle=tg;ctx.fillText("Szeretlek Angelika",W/2,70);
+    ctx.font="italic 27px Georgia,serif";ctx.fillStyle="rgba(255,200,220,.9)";
+    ctx.fillText("Örök szerelem",W/2,H-34);
+  });
 })();
 
-/* ===== Rózsa ===== */
-(function() {
-    const c = document.getElementById("cRose");
-    const ctx = c.getContext("2d");
-    const W=c.width, H=c.height;
-    const petals = Array.from({length:50}, ()=>({
-        x:Math.random()*W, y:Math.random()*H,
-        vy:0.5+Math.random()*1.1, vx:(Math.random()-0.5)*0.5,
-        ang:Math.random()*Math.PI*2, rot:(Math.random()-0.5)*0.04,
-        size:5+Math.random()*8
-    }));
-    const hearts = Array.from({length:10}, ()=>({
-        x:Math.random()*W, y:H+Math.random()*80, speed:0.35+Math.random()*0.5
-    }));
-    let t=0;
-    function drawRose(cx,cy,size,n,color) {
-        ctx.beginPath();
-        for (let i=0; i<=80; i++) {
-            const tt=i/80*Math.PI*2;
-            const r=Math.abs(Math.sin(n*tt))*size;
-            const x=cx+r*Math.cos(tt+Math.sin(t*0.8)*0.12);
-            const y=cy+r*Math.sin(tt+Math.sin(t*0.8)*0.12);
-            i===0 ? ctx.moveTo(x,y) : ctx.lineTo(x,y);
-        }
-        ctx.closePath();
-        const g=ctx.createLinearGradient(cx,cy-size,cx,cy+size);
-        g.addColorStop(0,color); g.addColorStop(1,"#801030");
-        ctx.fillStyle=g; ctx.fill();
-        ctx.strokeStyle="#286428"; ctx.lineWidth=3;
-        ctx.beginPath(); ctx.moveTo(cx,cy); ctx.lineTo(cx,cy+120); ctx.stroke();
-    }
-    function loop() {
-        t+=0.03;
-        const bg=ctx.createLinearGradient(0,0,0,H);
-        bg.addColorStop(0,"#28001e"); bg.addColorStop(1,"#78143c");
-        ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
-        drawRose(180,300,65,5,"#c81e3c");
-        drawRose(360,320,80,6,"#e63250");
-        drawRose(540,280,60,4,"#b41432");
-        petals.forEach(p=>{
-            p.y+=p.vy; p.x+=p.vx+Math.sin(t+p.x*0.01)*0.15; p.ang+=p.rot;
-            if (p.y>H+15) { p.y=-15; p.x=Math.random()*W; }
-            ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.ang);
-            ctx.fillStyle="rgba(255,80,120,0.7)";
-            ctx.beginPath(); ctx.ellipse(0,0,p.size/2,p.size*0.7,0,0,Math.PI*2); ctx.fill();
-            ctx.restore();
-        });
-        hearts.forEach(h=>{
-            h.y-=h.speed; h.x+=Math.sin(t*2+h.x)*0.3;
-            if (h.y<-25) { h.y=H+15; h.x=Math.random()*W; }
-            ctx.font="16px serif"; ctx.fillStyle="#ff2860";
-            ctx.fillText("♥", h.x, h.y);
-        });
-        ctx.font="italic bold 28px serif";
-        ctx.fillStyle="#ffb0c8";
-        ctx.fillText("Szeretlek Angelika ♥", W/2-130, 55);
-        requestAnimationFrame(loop);
-    }
-    loop();
+/* ===== 2. RomanticRose.java — romantikus rózsa ===== */
+(function(){
+  const c=document.getElementById("cRose"),ctx=c.getContext("2d"),W=c.width,H=c.height,rnd=mulberry(31);
+  const petals=Array.from({length:110},()=>({x:rnd()*W,y:rnd()*H,vy:.7+rnd()*1.7,vx:(rnd()-.5)*.8,a:rnd()*6.28,rot:(rnd()-.5)*.07,s:6+rnd()*12,hue:rnd()}));
+  const hearts=Array.from({length:24},()=>({x:rnd()*W,y:H+rnd()*140,sp:.45+rnd()*.8,ph:rnd()*6.28,s:8+rnd()*9}));
+  const sparks=Array.from({length:40},()=>({x:rnd()*W,y:rnd()*H,ph:rnd()*6.28,s:2+rnd()*4}));
+  function mathRose(t,cx,cy,size,n,color,alpha){
+    const sway=Math.sin(t*0.8+cx*0.01)*0.15;
+    ctx.save();ctx.globalAlpha=alpha;
+    ctx.strokeStyle="rgba(40,110,45,.95)";ctx.lineWidth=4;ctx.lineCap="round";
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.quadraticCurveTo(cx+14,cy+90,cx,cy+180);ctx.stroke();
+    ctx.fillStyle="rgba(45,130,60,.9)";
+    ctx.beginPath();ctx.ellipse(cx-24,cy+105,26,11,-0.6,0,6.283);ctx.fill();
+    ctx.beginPath();ctx.ellipse(cx+24,cy+135,26,11,0.6,0,6.283);ctx.fill();
+    ctx.beginPath();
+    for(let i=0;i<=140;i++){const tt=i/140*Math.PI*2,r=Math.abs(Math.sin(n*tt))*size;
+      const x=cx+r*Math.cos(tt+sway),y=cy+r*Math.sin(tt+sway);
+      if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}
+    ctx.closePath();
+    const g=ctx.createLinearGradient(cx,cy-size,cx,cy+size/2);
+    g.addColorStop(0,color);g.addColorStop(1,"#6d0d28");ctx.fillStyle=g;ctx.fill();
+    ctx.strokeStyle="rgba(255,170,195,.55)";ctx.lineWidth=1.6;ctx.stroke();
+    ctx.restore();
+  }
+  registerAnim("rose",c,(t)=>{
+    const bg=ctx.createLinearGradient(0,0,0,H);bg.addColorStop(0,"#28001e");bg.addColorStop(1,"#78143c");
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    ctx.save();ctx.globalAlpha=.15;ctx.fillStyle="#ff6496";
+    ctx.beginPath();ctx.ellipse(100,H/2+100,200,200,0,0,6.283);ctx.fill();
+    ctx.beginPath();ctx.ellipse(W-75,H/2+75,225,225,0,0,6.283);ctx.fill();ctx.restore();
+    mathRose(t,250,420,90,5,"#e84068",0.92);
+    mathRose(t,450,460,110,6,"#ff5a82",1);
+    mathRose(t,650,400,85,4,"#d8385c",0.88);
+    mathRose(t,350,380,70,7,"#ff7d9f",0.8);
+    ctx.save();ctx.globalAlpha=.55;
+    for(let i=0;i<12;i++){const a=i*Math.PI/6+t*0.2,d=49;
+      ctx.fillStyle="rgb(255,"+(60+i*8)+",100)";
+      ctx.beginPath();ctx.ellipse(450+Math.cos(a)*d,430+Math.sin(a)*d*0.8,25,18,a,0,6.283);ctx.fill();}
+    ctx.fillStyle="#ffdc32";ctx.beginPath();ctx.arc(450,430,15,0,6.283);ctx.fill();ctx.restore();
+    for(const p of petals){p.y+=p.vy;p.x+=p.vx+Math.sin(t+p.x*0.01)*0.25;p.a+=p.rot;
+      if(p.y>H+18){p.y=-18;p.x=rnd()*W;}
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);
+      ctx.fillStyle="rgba(255,"+Math.round(70+p.hue*60)+",125,.72)";
+      ctx.beginPath();ctx.ellipse(0,0,p.s/2,p.s*0.72,0,0,6.283);ctx.fill();ctx.restore();}
+    for(const h of hearts){h.y-=h.sp;h.x+=Math.sin(t*2+h.ph)*0.4;
+      if(h.y<-26){h.y=H+18;h.x=rnd()*W;}
+      drawHeartShape(ctx,h.x,h.y,h.s,"#ff2860",0.9);}
+    for(const s of sparks){const a=.2+.8*Math.abs(Math.sin(t*2.2+s.ph));
+      ctx.strokeStyle="rgba(255,220,230,"+a+")";ctx.lineWidth=1.4;
+      ctx.beginPath();ctx.moveTo(s.x-s.s,s.y);ctx.lineTo(s.x+s.s,s.y);ctx.moveTo(s.x,s.y-s.s);ctx.lineTo(s.x,s.y+s.s);ctx.stroke();}
+    ctx.textAlign="center";ctx.font="italic bold 52px Georgia,serif";
+    ctx.fillStyle="rgba(0,0,0,.5)";ctx.fillText("Szeretlek Angelika ♥",W/2+3,93);
+    const tg=ctx.createLinearGradient(0,42,0,94);tg.addColorStop(0,"#ffb4c8");tg.addColorStop(1,"#ff5080");
+    ctx.fillStyle=tg;ctx.fillText("Szeretlek Angelika ♥",W/2,90);
+    ctx.font="italic 23px Georgia,serif";ctx.fillStyle="rgba(255,200,220,.85)";
+    ctx.fillText("Örök szerelem • Rózsa összeállítás",W/2,H-38);
+  });
 })();
+/* ===== 3. Heart.java — ASCII szív, "I love you" ===== */
+(function(){
+  const c=document.getElementById("cHeart"),ctx=c.getContext("2d"),W=c.width,H=c.height;
+  const GW=90,GH=50,CW=8,CH=14,DENS=" .:-=+*#%@";
+  const LANGS=["I love you","Szeretlek","Je t'aime","Ich liebe dich","Te amo","Ti amo","Wo ai ni","Saranghae","Aishiteru","Eu te amo","Ik hou van jou","Jeg elsker deg","Te iubesc","Kocham cie","Ya tebya lyublyu","Seni seviyorum","Ana behibak","Miluji te","Rakastan sinua","Es tevi milu","Mahal kita","Aloha au ia oe"];
+  const rnd=mulberry(21),mask=[],nxA=[],nyA=[];
+  for(let r=0;r<GH;r++){mask.push([]);nxA.push([]);nyA.push([]);
+    for(let col=0;col<GW;col++){
+      const x=(col-GW/2)/(GW/2.4),y=-(r-GH*0.58)/(GH/2.6);
+      const f=Math.pow(x*x+y*y-1,3)-x*x*y*y*y;
+      mask[r].push(f<=0);nxA[r].push(x);nyA[r].push(y);}}
+  const particles=[];
+  ["I LOVE","YOU"].forEach((line,li)=>{
+    const startC=Math.floor((GW-line.length)/2);
+    for(let i=0;i<line.length;i++){
+      let tx=45,ty=30,att=0;
+      do{tx=20+Math.floor(rnd()*(GW-40));ty=18+Math.floor(rnd()*(GH-30));att++;}while(!mask[ty][tx]&&att<100);
+      particles.push({sx:startC+i,sy:12+li*3,tx,ty,t0:1.5+rnd()*0.8,dur:1.2+rnd()*0.6,ph:rnd()*6.28,ch:line[i]});}});
+  const minis=Array.from({length:12},()=>({x:rnd()*GW,y:GH+rnd()*10,sp:.05+rnd()*.08,ph:rnd()*6.28}));
+  const LOOP=26;
+  registerAnim("heart",c,(tt,dt)=>{
+    const t=tt%LOOP;
+    ctx.fillStyle="#08000c";ctx.fillRect(0,0,W,H);
+    ctx.font="bold 12px ui-monospace,Menlo,Consolas,monospace";ctx.textAlign="left";
+    if(t<2.6){ /* matrix-eső */
+      for(let col=0;col<GW;col++){const head=(t*18+col*0.3)%(GH+8);
+        for(let r=0;r<GH;r++){const dist=head-r;
+          if(dist>=0&&dist<12){const a=1-dist/12;if(a<=0.05)continue;
+            ctx.fillStyle="rgba(0,"+Math.round(200*a+40)+","+Math.round(80*a)+","+(0.9*a)+")";
+            ctx.fillText(DENS[Math.floor(hash3(col,r,Math.floor(t*14))*DENS.length)],col*CW,(r+1)*CH);}}}
+      if(t>0.4&&t<2.0){
+        let alpha=Math.min(1,(t-0.4)*2);if(t>1.6)alpha=Math.max(0,1-(t-1.6)*2.5);
+        ctx.save();ctx.globalAlpha=alpha;ctx.font="bold 44px Georgia,serif";ctx.textAlign="center";
+        ctx.fillStyle="#ff78b4";ctx.fillText("I LOVE YOU",W/2,H/2-40);ctx.restore();
+        ctx.font="bold 12px ui-monospace,Menlo,Consolas,monospace";ctx.textAlign="left";}
+    }
+    if(t>2.3){ /* ASCII szív */
+      const a=t*0.7;let lx=Math.cos(a)*0.6,ly=Math.sin(a*1.3)*0.5-0.3,lz=0.7;
+      const len=Math.hypot(lx,ly,lz);lx/=len;ly/=len;lz/=len;
+      const beat=Math.exp(-8*((t*1.2)%1))*0.25;
+      const grow=smooth((t-2.3)/1.2);
+      for(let r=0;r<GH;r++)for(let col=0;col<GW;col++){
+        if(!mask[r][col])continue;
+        if(hash3(col,r,77)>grow)continue;
+        const diff=Math.max(0,nxA[r][col]*lx+nyA[r][col]*ly+0.8*lz);
+        let shade=Math.min(1.2,0.25+0.55*diff+beat);
+        const idx=Math.min(DENS.length-1,Math.floor(shade*(DENS.length-1)));
+        ctx.fillStyle="rgb("+Math.min(255,Math.round(180+shade*75))+","+Math.min(255,Math.round(40+shade*80))+","+Math.min(255,Math.round(80+shade*60))+")";
+        ctx.fillText(DENS[idx],col*CW,(r+1)*CH);}
+      ctx.save();ctx.globalAlpha=0.25;ctx.fillStyle="#ff508c";
+      for(let r=0;r<GH;r++)for(let col=0;col<GW;col++){
+        if(mask[r][col])continue;let near=false;
+        for(let dr=-1;dr<=1&&!near;dr++)for(let dc=-1;dc<=1;dc++){
+          const rr=r+dr,cc=col+dc;
+          if(rr>=0&&rr<GH&&cc>=0&&cc<GW&&mask[rr][cc]){near=true;break;}}
+        if(near)ctx.fillText(".",col*CW,(r+1)*CH);}
+      ctx.restore();
+    }
+    if(t>1.4&&t<3.4){ /* betű-részecskék */
+      ctx.fillStyle="#ff64a0";
+      for(const p of particles){
+        if(t<p.t0||t>p.t0+p.dur+0.3)continue;
+        let u=clamp((t-p.t0)/p.dur,0,1);u=u*u*(3-2*u);
+        let x=lerp(p.sx,p.tx,u)+Math.cos(p.ph)*Math.sin(u*Math.PI)*3;
+        let y=lerp(p.sy,p.ty,u)+Math.sin(p.ph)*Math.sin(u*Math.PI)*1.8;
+        ctx.fillText(p.ch,x*CW,(y+1)*CH);}}
+    if(t>6.5){ /* nyelvek */
+      const count=Math.min(LANGS.length,Math.floor((t-6.5)/1.7)+1);
+      const active=LANGS.slice(Math.max(0,count-6),count);
+      ctx.font="11px ui-monospace,Menlo,Consolas,monospace";
+      active.forEach((s,i)=>{
+        ctx.save();ctx.globalAlpha=0.7+0.3*Math.sin(t*2+i);
+        ctx.fillStyle="rgb(255,"+(160+i*10)+",200)";
+        ctx.fillText(s,12,34+i*16);ctx.restore();});
+      ctx.font="bold 12px ui-monospace,Menlo,Consolas,monospace";}
+    if(t>13){ /* mini szívek */
+      for(const m of minis){m.y-=m.sp*(dt*30);m.x+=Math.sin(t*2+m.ph)*0.06;
+        if(m.y<-4){m.y=GH+2;m.x=rnd()*GW;}
+        ctx.fillStyle="rgba(255,100,150,.85)";
+        ctx.fillText("♥",m.x*CW,(m.y+1)*CH);}}
+    if(t>3){
+      ctx.font="italic bold 26px Georgia,serif";ctx.textAlign="center";
+      ctx.fillStyle="rgba(255,200,220,.85)";ctx.fillText("I love you  ♥",W/2,32);ctx.textAlign="left";}
+  });
+})();
+/* ===== 4. Heart3DAscii.java — ASCII 3D forgó szív ===== */
+(function(){
+  const c=document.getElementById("cAscii3D"),ctx=c.getContext("2d"),W=c.width,H=c.height;
+  const GW=110,GH=66,CW=8,CH=13;
+  const CHARS=" .,:;'-~/|+=x?*o%$#&8@MB",RAIN="@$%#*+=-:.~/\\|?XMHW&0123456789",BANNER=" .:;+*#%@";
+  const NAME="Angelika",FULL="I love you "+NAME+" M+A";
+  const lines=[
+    ["Mahal kita",0.32,0.17,5.5,1],["Eg elska thig",0.68,0.19,6.3,0],
+    ["Ek is lief vir jou",0.30,0.225,7.0,0],["Szeretlek, "+NAME,0.68,0.255,7.8,1],
+    [FULL,0.50,0.295,8.6,0],["Ana behebak",0.27,0.575,9.4,1],
+    [FULL,0.57,0.605,10.2,0],[FULL+" S'agapo",0.52,0.650,11.0,1],
+    ["Ami tomake bhalobashi",0.48,0.710,11.8,0],["Je t'aime, "+NAME,0.52,0.755,12.6,1],
+    ["Ya tebya lyublyu",0.50,0.800,13.4,0],["T'estimo",0.50,0.845,14.2,1]
+  ].map(a=>({text:a[0],nx:a[1],ny:a[2],start:a[3],alt:!!a[4]}));
+  const pts=buildHeartPoints(240,150);
+  const banner=textMask(W,H,"I  Love","bold 190px ui-monospace,Menlo,Consolas,monospace",H*0.46+70,GW,GH);
+  const rnd=mulberry(11),rainY=[],rainSp=[],rainLen=[];
+  for(let i=0;i<GW;i++){rainY.push(rnd()*(GH+20));rainSp.push(8+rnd()*20);rainLen.push(8+rnd()*16);}
+  const state={yaw:0,pitch:0};const isDown=addDrag(c,state);
+  const easeOutBack=u=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);};
+  registerAnim("ascii3d",c,(t,dt)=>{
+    if(!isDown()){const d=Math.max(0,1-dt*0.8);state.yaw*=d;state.pitch*=d;}
+    for(let i=0;i<GW;i++){rainY[i]+=rainSp[i]*dt;
+      if(rainY[i]-rainLen[i]>GH){rainSp[i]=8+rnd()*20;rainLen[i]=8+rnd()*16;rainY[i]=-rnd()*30;}}
+    ctx.fillStyle="#050008";ctx.fillRect(0,0,W,H);
+    const ph=(t*1.1)%1,beat=Math.max(Math.exp(-12*ph),0.6*Math.exp(-14*Math.abs(ph-0.25)));
+    /* szív cellák */
+    const cellIdx=new Int16Array(GW*GH).fill(-1),cellV=new Float32Array(GW*GH),cellZ=new Float32Array(GW*GH).fill(1e9);
+    const heartT=t-3.0;
+    if(heartT>0){
+      const grow=easeOutBack(Math.min(1,heartT/2.2)),reveal=Math.min(1,heartT/2.0);
+      const yaw=0.55*Math.sin(t*0.5)+state.yaw,pitch=0.10*Math.sin(t*0.4)+state.pitch;
+      const S=310*Math.max(0,grow)*(1+0.05*beat),cx=W/2,cy=H/2+10;
+      const cosY=Math.cos(yaw),sinY=Math.sin(yaw),cosP=Math.cos(pitch),sinP=Math.sin(pitch);
+      const la=t*0.5;let l1x=Math.cos(la)*0.6,l1y=-0.7,l1z=0.5+0.2*Math.sin(la);
+      const l1n=Math.hypot(l1x,l1y,l1z);l1x/=l1n;l1y/=l1n;l1z/=l1n;
+      let hx=l1x,hy=l1y-1,hz=l1z;const hn=Math.hypot(hx,hy,hz);hx/=hn;hy/=hn;hz/=hn;
+      for(const p of pts){
+        const x1=p.x*cosY-p.y*sinY,y1=p.x*sinY+p.y*cosY;
+        const y2=y1*cosP-p.z*sinP,z2=y1*sinP+p.z*cosP;
+        const nx1=p.nx*cosY-p.ny*sinY,ny1=p.nx*sinY+p.ny*cosY;
+        const ny2=ny1*cosP-p.nz*sinP,nz2=ny1*sinP+p.nz*cosP;
+        if(ny2>0.25)continue;
+        const f=1/(1+0.10*y2),sx=cx+x1*S*f,sy=cy-z2*S*f;
+        const col=Math.floor(sx/CW),row=Math.floor(sy/CH);
+        if(col<0||col>=GW||row<0||row>=GH)continue;
+        const d1=Math.max(0,nx1*l1x+ny2*l1y+nz2*l1z);
+        const ndh=Math.max(0,nx1*hx+ny2*hy+nz2*hz);
+        const spec=Math.pow(ndh,40),rim=Math.pow(1-Math.max(0,-ny2),3);
+        const d2=Math.max(0,nx1*0.85+ny2*(-0.25)+nz2*0.2);
+        let v=Math.pow(Math.min(1,0.09+0.55*d1+0.9*spec+0.30*rim+0.08*d2+0.12*beat),1.15);
+        const id=row*GW+col;
+        if(y2<cellZ[id]){cellZ[id]=y2;cellV[id]=v;}
+      }
+      const step=Math.floor(t*7);
+      for(let r=0;r<GH;r++)for(let col=0;col<GW;col++){
+        const id=r*GW+col;if(cellZ[id]>=1e9)continue;
+        if(hash3(col,r,99)>reveal*1.1)continue;
+        const v=Math.min(1,cellV[id]);
+        let ci=1+Math.floor(v*(CHARS.length-2));
+        const hh=hash3(col,r,step);
+        if(hh<0.18)ci+=Math.floor(hh*100)%3-1;
+        cellIdx[id]=clamp(ci,1,CHARS.length-1);cellV[id]=v;}
+    }
+    /* banner maszk */
+    const revealCols=clamp(Math.floor((t-0.3)*42),0,GW+1);
+    const isBanner=(r,col)=>t>0.3&&col<revealCols&&banner[r*GW+col]>0.12;
+    ctx.font="bold 13px ui-monospace,Menlo,Consolas,monospace";ctx.textAlign="left";
+    /* rózsaszín matrix-eső */
+    const strength=clamp((t-1.2)/2.0,0,1);
+    if(strength>0){
+      const step=Math.floor(t*9);
+      for(let col=0;col<GW;col++){
+        if(hash3(col,5,1)*100>20+strength*25)continue;
+        const len=Math.floor(rainLen[col]);
+        for(let k=0;k<len;k++){
+          const r=Math.floor(rainY[col])-k;
+          if(r<0||r>=GH||cellIdx[r*GW+col]>=0)continue;
+          const a=Math.pow(1-k/len,1.6)*strength;
+          ctx.fillStyle=k===0?"rgba(255,190,225,"+(0.9*strength)+")":"rgba(255,50,120,"+(0.67*a)+")";
+          ctx.fillText(RAIN[Math.floor(hash3(col,r,step)*RAIN.length)],col*CW,(r+1)*CH-3);}}}
+    /* szív karakterek */
+    for(let r=0;r<GH;r++)for(let col=0;col<GW;col++){
+      const id=r*GW+col,ci=cellIdx[id];
+      if(ci<0||isBanner(r,col))continue;
+      const v=cellV[id];
+      ctx.fillStyle="rgb("+Math.round(95+160*v)+","+Math.round(14+195*v*v)+","+Math.round(58+165*Math.pow(v,1.3))+")";
+      ctx.fillText(CHARS[ci],col*CW,(r+1)*CH-3);}
+    /* I Love banner */
+    if(t>0.3){
+      const fade=t<3.5?1:0.86,step=Math.floor(t*6);
+      for(let r=0;r<GH;r++)for(let col=0;col<GW;col++){
+        if(!isBanner(r,col))continue;
+        if(t>3.5&&hash3(col,r,step)<0.07)continue;
+        const cov=banner[r*GW+col];
+        const bi=clamp(Math.round(cov*(BANNER.length-1)),1,BANNER.length-1);
+        let rr=255*(0.82+0.18*cov)*fade,gg=(150+95*cov)*fade,bb=(190+50*cov)*fade;
+        if(col===revealCols-1&&t<3.2){rr=255;gg=255;bb=255;}
+        ctx.fillStyle="rgb("+Math.min(255,Math.round(rr))+","+Math.min(255,Math.round(gg))+","+Math.min(255,Math.round(bb))+")";
+        ctx.fillText(BANNER[bi],col*CW,(r+1)*CH-3);}}
+    /* gépelt sorok */
+    ctx.font="bold 22px ui-monospace,Menlo,Consolas,monospace";
+    for(const L of lines){
+      const u=t-L.start;if(u<0)continue;
+      const cyc=u%20,len=L.text.length;let n,active;
+      if(cyc<14){n=Math.min(len,Math.floor(cyc*13));active=n<len;}
+      else{n=Math.max(0,len-Math.floor((cyc-14)*28));active=n>0&&n<len;}
+      if(n<=0)continue;
+      let s=L.text.substring(0,n);
+      if(active&&Math.floor(t*3)%2===0)s+="_";
+      const fullW=ctx.measureText(L.text+"_").width;
+      const x=clamp(L.nx*W-fullW/2,10,Math.max(10,W-fullW-10)),y=L.ny*H;
+      ctx.fillStyle="rgba(0,0,0,.92)";
+      for(let dx=-2;dx<=2;dx+=2)for(let dy=-2;dy<=2;dy+=2)if(dx||dy)ctx.fillText(s,x+dx,y+dy);
+      ctx.fillStyle=L.alt?"#ff82d7":"#ffe4f2";ctx.fillText(s,x,y);}
+    /* HUD */
+    ctx.font="16px ui-monospace,Menlo,Consolas,monospace";
+    ctx.fillStyle="rgba(255,80,140,"+(0.6+0.4*Math.abs(Math.sin(t*3)))+")";
+    ctx.beginPath();ctx.arc(W-144,34,5.5,0,6.283);ctx.fill();
+    ctx.fillStyle="#ff6eaa";
+    ctx.fillText("t "+t.toFixed(2).padStart(5,"0")+"s",W-130,40);
+  });
+})();
+/* ===== 5. heart_ascii.py — ASCII szív animáció (23,8 mp-es ciklus) ===== */
+(function(){
+  const c=document.getElementById("cAsciiAnim"),ctx=c.getContext("2d"),W=c.width,H=c.height;
+  const GW=120,GH=64,CW=6,CH=11;
+  const CHARS=" .,:;'`-~+=/|ox?*X#%&8@$HBMW";
+  const LANGS=["T'estimo","Maite zaitut","Ek is lief vir jou","Seni seviyorum","Mahal kita","Ich liebe dich","Te amo","Je t'aime","Ti amo","Eg elska thig","Wo ai ni","Saranghae","Ana behebak","Ami tomake bhalobashi","Dooset daram","As tave myliu","Mi amas vin","Te dua","Eu te amo","Miluji te","Te iubesc","S'agapo","Aloha au ia oe","Mikvarkhar","Kocham cie","Es tevi milu","Jeg elsker deg","Ta gra agam duit","I love you Angelika M+A","Ya tebya lyublyu"];
+  const rnd=mulberry(21);
+  /* szív maszk + árnyalás */
+  const mask=new Uint8Array(GW*GH),shadeBase=new Float32Array(GW*GH),fillOrder=new Float32Array(GW*GH);
+  const heartCells=[];
+  for(let r=0;r<GH;r++)for(let col=0;col<GW;col++){
+    const px=(col+0.5)*CW,py=(r+0.5)*CH;
+    const x=(px-360)/246,y=-(py-392)/246;
+    const f=Math.pow(x*x+y*y-1,3)-x*x*y*y*y,id=r*GW+col;
+    if(f<=0){mask[id]=1;heartCells.push(id);
+      const depth=clamp(1-Math.hypot(x,(y-0.15)*0.95),0,1);
+      shadeBase[id]=0.25+0.75*depth;
+      fillOrder[id]=clamp((y+1.25)/2.5,0,1);} /* csúcstól felfelé tölt */
+  }
+  const covIn=textMask(W,H,"I love","bold 190px ui-monospace,Menlo,Consolas,monospace",305,GW,GH);
+  const covCe=textMask(W,H,"I love","bold 104px ui-monospace,Menlo,Consolas,monospace",330,GW,GH);
+  /* részecskék: felirat cellái -> szív cellái */
+  const litCells=[];for(let i=0;i<GW*GH;i++)if(covIn[i]>0.3)litCells.push(i);
+  const particles=litCells.map((id,i)=>{
+    const target=heartCells[Math.floor(rnd()*heartCells.length)];
+    return {sx:(id%GW)*CW+3,sy:Math.floor(id/GW)*CH+5,
+      tx:(target%GW)*CW+3,ty:Math.floor(target/GW)*CH+5,
+      launch:1.6+rnd()*2.6,flight:1.1+rnd()*1.4,swirl:(rnd()*2-1)*90,ph:rnd()*6.28};
+  });
+  /* gépelt szavak helyei a szív körül */
+  const wordSpots=LANGS.map((s,i)=>{
+    const ang=i/LANGS.length*Math.PI*2;
+    return {s,x:clamp(W/2+Math.cos(ang)*265-ctx.measureText(s).width/2,8,W-8-s.length*11),
+      y:clamp(H/2+Math.sin(ang)*285,30,H-16),start:6.6+i*0.38};
+  });
+  const stars=Array.from({length:70},()=>({x:rnd()*W,y:rnd()*H,ph:rnd()*6.28}));
+  const risers=Array.from({length:16},()=>({x:rnd()*W,y:H+rnd()*160,sp:.5+rnd()*.9,ph:rnd()*6.28,s:8+rnd()*9}));
+  const pal=v=>{v=clamp(v,0,1.25);
+    const r=Math.round(255*clamp(0.5+v*0.9,0,1)),g=Math.round(255*clamp(0.02+Math.pow(v,1.7)*0.75,0,1)),b=Math.round(255*clamp(0.2+v*0.62,0,1));
+    return "rgb("+r+","+g+","+b+")";};
+  const DUR=23.8;
+  registerAnim("asciianim",c,(tt,dt)=>{
+    const t=tt%DUR;
+    ctx.fillStyle="#050008";ctx.fillRect(0,0,W,H);
+    ctx.font="bold 10px ui-monospace,Menlo,Consolas,monospace";ctx.textAlign="left";
+    const beat=Math.max(Math.exp(-12*((t*1.1)%1)),0.6*Math.exp(-14*Math.abs(((t*1.1)%1)-0.25)));
+    /* 0–1,5s: matrix-eső dekódolja az "I love" feliratot */
+    if(t<2.4){
+      const reveal=smooth(t/0.9),fade=1-smooth((t-1.5)/0.9);
+      for(let col=0;col<GW;col++){
+        const head=((t*46+col*0.7)%(GH+14));
+        for(let r=0;r<GH;r++){const dist=head-r,id=r*GW+col;
+          if(covIn[id]>0.25&&col/GW<reveal){
+            ctx.fillStyle="rgba(255,150,195,"+(0.95*fade)+")";
+            const ci=clamp(Math.round(covIn[id]*(CHARS.length-1)),1,CHARS.length-1);
+            ctx.fillText(CHARS[ci],col*CW,(r+1)*CH-1);}
+          else if(dist>=0&&dist<10&&t<1.6){
+            const a=(1-dist/10)*0.75;
+            ctx.fillStyle="rgba(255,70,140,"+a+")";
+            ctx.fillText(CHARS[1+Math.floor(hash3(col,r,Math.floor(t*14))*(CHARS.length-1))],col*CW,(r+1)*CH-1);}}}}
+    /* 1,5–6,3s: részecskék repülnek a szívbe */
+    if(t>1.5&&t<6.6){
+      for(const p of particles){
+        const u=(t-p.launch)/p.flight;if(u<0||u>1)continue;
+        const e=smooth5(u);
+        const mx=(p.sx+p.tx)/2-(p.ty-p.sy)*0.22+p.swirl*0.3,my=(p.sy+p.ty)/2+(p.tx-p.sx)*0.22;
+        const x=(1-e)*(1-e)*p.sx+2*(1-e)*e*mx+e*e*p.tx+Math.sin(p.ph+t*2)*2;
+        const y=(1-e)*(1-e)*p.sy+2*(1-e)*e*my+e*e*p.ty+Math.cos(p.ph+t*2.3)*2;
+        ctx.fillStyle="rgba(255,140,190,"+(0.35+0.65*Math.sin(u*Math.PI))+")";
+        ctx.fillText(CHARS[8+Math.floor(hash3(Math.floor(x),Math.floor(y),Math.floor(t*10))*10)],x,y);}}
+    /* szív: 2,1s-tól töltődik, 6,3s után teljes, dobog */
+    if(t>2.1){
+      const fill=smooth((t-2.1)/4.2);
+      const la=t*0.55,lx=Math.cos(la)*0.65,ly=Math.sin(la*1.3)*0.45;
+      const glowWave=t>18.8?Math.sin((t-18.8)*2.2)*0.25:0;
+      for(let r=0;r<GH;r++)for(let col=0;col<GW;col++){
+        const id=r*GW+col;if(!mask[id])continue;
+        if(fillOrder[id]>fill)continue;
+        const x=((col+0.5)*CW-360)/246,y=-(((r+0.5)*CH)-392)/246;
+        const diff=clamp(0.55+ (x*lx+y*ly)*0.55,0,1);
+        let v=shadeBase[id]*(0.35+0.75*diff)+0.13*beat+glowWave*Math.sin(col*0.14+r*0.1-t*3)*0.4;
+        if(t>6.3){ /* szonár gyűrűk */
+          const ring=Math.exp(-Math.pow((Math.hypot(x,y-0.1)-((t*0.35)%1.4))*7,2))*0.22;
+          v+=ring;}
+        v=clamp(v,0.03,1.2);
+        let ci=clamp(Math.round(v*(CHARS.length-1)),1,CHARS.length-1);
+        if(hash3(col,r,Math.floor(t*7))<0.1)ci=clamp(ci+(hash3(col,r,3)<0.5?-1:1),1,CHARS.length-1);
+        /* középső felirat kivágása */
+        if(t>9.4&&covCe[id]>0.35)continue;
+        ctx.fillStyle=pal(v);
+        ctx.fillText(CHARS[ci],col*CW,(r+1)*CH-1);}
+      /* középen dekódolódó felirat */
+      if(t>9.4){
+        const dec=smooth((t-9.4)/1.6);
+        for(let r=0;r<GH;r++)for(let col=0;col<GW;col++){
+          const id=r*GW+col;if(covCe[id]<=0.2)continue;
+          const scrambled=hash3(col,r,Math.floor(t*12))>dec;
+          const ci=clamp(Math.round(covCe[id]*(CHARS.length-1)),1,CHARS.length-1);
+          ctx.fillStyle=scrambled?"rgba(255,110,170,.75)":"#ffe9f4";
+          ctx.fillText(scrambled?CHARS[1+Math.floor(hash3(col,r,Math.floor(t*12)+9)*(CHARS.length-1))]:CHARS[ci],col*CW,(r+1)*CH-1);}
+        ctx.font="bold 21px ui-monospace,Menlo,Consolas,monospace";ctx.textAlign="center";
+        ctx.fillStyle="rgba(0,0,0,.75)";ctx.fillText("you Angelika M+A",W/2+2,438);
+        ctx.fillStyle="#ffd9ea";ctx.fillText("you Angelika M+A",W/2,436);
+        ctx.textAlign="left";ctx.font="bold 10px ui-monospace,Menlo,Consolas,monospace";}
+    }
+    /* 6,3–18,8s: 30 nyelv gépelve */
+    if(t>6.3&&t<19.4){
+      ctx.font="bold 15px ui-monospace,Menlo,Consolas,monospace";
+      for(const w of wordSpots){
+        const u=t-w.start;if(u<0)continue;
+        const n=Math.min(w.s.length,Math.floor(u*14));
+        if(n<=0)continue;
+        let s=w.s.substring(0,n);
+        if(n<w.s.length&&Math.floor(t*3)%2===0)s+="_";
+        const fade=1-smooth((t-18.2)/1.0);
+        ctx.save();ctx.globalAlpha=Math.max(0,fade);
+        ctx.fillStyle="rgba(0,0,0,.85)";ctx.fillText(s,w.x+1.5,w.y+1.5);
+        ctx.fillStyle=w.s==="I love you Angelika M+A"?"#ffffff":"#ffb9d6";
+        ctx.fillText(s,w.x,w.y);ctx.restore();}
+      ctx.font="bold 10px ui-monospace,Menlo,Consolas,monospace";}
+    /* 18,8–23,8s: csillagok + felszálló szívek */
+    if(t>18.8){
+      for(const s of stars){
+        const a=0.25+0.75*Math.abs(Math.sin(t*2.4+s.ph));
+        ctx.fillStyle="rgba(255,225,240,"+a+")";ctx.fillText("*",s.x,s.y);}
+      for(const m of risers){m.y-=m.sp*(dt*30);m.x+=Math.sin(t*2+m.ph)*0.5;
+        if(m.y<-26){m.y=H+20;m.x=rnd()*W;}
+        drawHeartShape(ctx,m.x,m.y,m.s,"#ff4d88",0.9);}}
+    /* HUD */
+    ctx.font="14px ui-monospace,Menlo,Consolas,monospace";
+    ctx.fillStyle="rgba(255,80,140,"+(0.6+0.4*Math.abs(Math.sin(t*3)))+")";
+    ctx.beginPath();ctx.arc(22,22,5,0,6.283);ctx.fill();
+    ctx.fillStyle="#ff6eaa";ctx.fillText("t "+t.toFixed(2).padStart(5,"0")+"s",34,27);
+  });
+})();
+
+/* indítás */
+for(const k in anims)io.observe(anims[k].canvas);
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
